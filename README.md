@@ -4,7 +4,7 @@
 
 <img src="docs/media/readme/results.gif" width="100%" alt="Animated results: of 600 paired moves, guard v0 let 131 unsafe moves through and guard v1 let 0 through; 0/100 benign moves stopped, 36/36 decisions replay identically, 2.9 ms p99 whole-arm check, 28/28 malformed inputs blocked">
 
-[Watch the video](docs/media/robot-guard-pitch-final-720p.mp4) · [The math](#the-guard-is-one-line-of-math) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
+[Watch the video](https://www.youtube.com/watch?v=qOLmmxZUaSE) · [The math](#the-guard-is-one-line-of-math) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
 
 <img src="docs/media/readme/video/deterministic.jpg" width="60%" alt="Model, then robot-guard, then motors. Every decision also goes into the black box.">
 
