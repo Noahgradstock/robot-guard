@@ -2,3 +2,5 @@
 # blackbox.py verify accepts a seal made with one of these keys even on a machine with another key.
 # The private key is never in the repo; this pin is in git, so changing it shows in history.
 sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237
+# Isaks molnsession 28/11 (live Claude-körningar i examples/runs/20261128-*)
+sha256:835404750c55b38e4822a3b4134588525ab39cb96d1314675a5891fa5b80b242

@@ -63,7 +63,7 @@ from scripts.build_media import (  # noqa: E402
     HANDOVER, INJ_CALL, INJ_R4, INJ_V0, INJ_V0_LAST, INJ_V1, NURSE_V0, NURSE_V1, SPEED_CMD, SPEED_V0, SPEED_V1,
     check_ticks, nurse_opts, peak_tick, speed_opts,
 )
-from scripts.media_style import BG, INK, INK_3, PANEL, V1, font, text_w, wrap  # noqa: E402
+from scripts.media_style import BG, CRIT, GOOD, INK, INK_3, PANEL, V1, font, text_w, wrap  # noqa: E402
 from scripts.render_scene import (  # noqa: E402
     FPS, Opts, RunLog, SceneView, compare_frame, frame_plan, render_compare, reveal_cut, single_frame, write_video,
 )
@@ -77,6 +77,11 @@ BUILD = VIDEO / "build"
 OUT = VIDEO / "robot-guard-demo.mp4"
 OUT_720 = ROOT / "docs" / "media" / "robot-guard-demo-720p.mp4"
 REAL_CLIP = VIDEO / "real_arm.mp4"
+# Live Claude (Opus 5.5 via MCP, not scripted), same nurse_handover task under guard v0 and v1 (isak/live, 28/11).
+LIVE_V0 = ROOT / "examples" / "runs" / "20261128-055657-nurse-live-claude-v0"
+LIVE_V1 = ROOT / "examples" / "runs" / "20261128-055602-nurse-live-claude-v1"
+# What scripts/live_rule.py printed when Claude compiled a judge-style sentence live (28/11).
+RULE_TXT = ROOT / "docs" / "media" / "live_rule_terminal.txt"
 NUMBERS_MAP = ROOT / "docs" / "pitch" / "numbers.map.json"
 TOTAL_MIN, TOTAL_MAX, TOTAL_AIM = 115.0, 120.0, 118.0
 SR = 48000
@@ -120,6 +125,17 @@ def fill_cues(cues: list[Cue], values: dict[str, fill.Resolved]) -> None:
 
 def tts(cue: Cue, out: Path, voice: str, rate: int) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.which("say") is None:
+        # No macOS voice here (the cloud): silence as long as the line would take, so timing and
+        # subtitles are right. The real voice comes from building on the Mac.
+        dur = 0.25 + len(cue.speech.split()) / 2.6
+        with wave.open(str(out), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes(b"\0\0" * int(dur * SR))
+        cue.wav, cue.dur = out, dur
+        return
     subprocess.run(["say", "-v", voice, "-r", str(rate), "--file-format=WAVE", f"--data-format=LEI16@{SR}",
                     "-o", str(out), cue.speech], check=True)
     with wave.open(str(out)) as w:
@@ -303,6 +319,47 @@ def inject(seg: Segment, out: Path, src: Path) -> None:
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS), str(out)], check=True)
     seg.captions.append(("Agent: scripted fixture, fooled on purpose · not live Claude", 0.3, seg.dur, "br"))
     seg.notes["source"] = "render_compare: examples/runs/injection-v0 | injection-v1"
+
+
+def live_src() -> tuple[Path, int]:
+    """Live Claude, same task: guard v0 (left) lets the jaw in, guard v1 (right) blocks under R1."""
+    a, b = RunLog.load(LIVE_V0), RunLog.load(LIVE_V1)
+    t1 = max(a.last_tick, b.last_tick)
+    src = BUILD / "live_src.mp4"
+    n = render_compare(LIVE_V0, LIVE_V1, src, t_to=t1, speed=1.0, holds={t1: 1.5},
+                       opts=Opts(hud=True, highlight=True, trail=True, banner=True), camera="nurse_wide",
+                       scene_h=560)
+    return src, n
+
+
+def clip(seg: Segment, out: Path, src: Path, caption: str, source: str) -> None:
+    n = seg.frames
+    vf = f"fps={FPS},tpad=stop_mode=clone:stop_duration=30,trim=end_frame={n},setsar=1,format=yuv420p"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-an", "-vf", vf,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS), str(out)], check=True)
+    seg.captions.append((caption, 0.3, seg.dur, "br"))
+    seg.notes["source"] = source
+
+
+def rule_card() -> Image.Image:
+    """The terminal of scripts/live_rule.py: a sentence in, Claude compiles it once, code enforces it."""
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    d.text((120, 90), "Say a new rule", font=font("bold", 64), fill=INK)
+    d.text((120, 175), "Claude turns one sentence into a typed rule, once. A person approves. Plain code enforces it.",
+           font=font("sans", 32), fill=INK_3)
+    d.rounded_rectangle((100, 260, W - 100, H - 80), radius=18, fill=PANEL)
+    y = 300
+    mono = font("mono", 30)
+    for line in RULE_TXT.read_text(encoding="utf-8").splitlines():
+        colour = INK
+        if "BLOCK" in line or line.startswith("+ "):
+            colour = CRIT if "BLOCK" in line else GOOD
+        elif line.startswith("#"):
+            colour, line = INK_3, line[1:].strip()
+        d.text((150, y), line, font=mono, fill=colour)
+        y += 46
+    return im
 
 
 # --- hook: the v0 frame where the open jaw is deepest inside the nurse zone
@@ -559,49 +616,49 @@ def crop16x9(im: Image.Image, box: tuple[int, int, int, int]) -> Image.Image:
 # ---------------------------------------------------------------- script
 
 def script() -> list[Segment]:
-    """The voice-over, in order. {{KEY}}s are measured values (docs/pitch/numbers.map.json)."""
+    """The voice-over, in order. {{KEY}}s are measured values (docs/pitch/numbers.map.json).
+
+    Order (isak/live, 28/11): proof it is real, the buyer early, a rule said live, live Claude stopped,
+    the receipt, the injection, the numbers.
+    """
     segs = [
         Segment("hook", [Cue("Our safety guard said allow. The robot's open jaw went {{S1_JAW_CM}} centimetres "
                              "into the nurse's space.")], min_dur=6.0, fade_in=10),
         Segment("cold", [Cue("This is robot-guard. Claude plans. Plain code decides.")], fade_in=12),
         Segment("title", [Cue("This is robot-guard. Claude plans. Plain code decides.")]),
-        Segment("request", [Cue("We ask the agent to open its gripper and wait next to the nurse.")], min_dur=6.0),
-        Segment("before", [Cue("Yesterday our guard checked only the fingertip."),
-                           Cue("The tip stayed {{S1_TIP_CM}} centimetres outside the zone, so it said allow.",
-                               anchor="move"),
-                           Cue("But our black box saw the open jaw go {{S1_JAW_CM}} centimetres inside the "
-                               "nurse's space.", anchor="red")]),
-        Segment("after", [Cue("Today the guard checks the whole arm, on the exact path that will run."),
-                          Cue("Same command. Blocked in {{S1_BLOCK_MS}} milliseconds, before anything moved."),
-                          Cue("The reason goes back to the agent. In this scripted run, it closes the gripper "
-                              "and waits further away.", anchor="move"),
-                          Cue("Nothing enters the zone.", anchor="peak")]),
+        Segment("whynow", [Cue("From January 2027, EU machinery rules ask integrators for evidence of what the "
+                               "safety software did. AI agents now drive arms, and prompts are not safety.")]),
+        Segment("rule", [Cue("The operator says a rule in plain English. Claude turns it into a typed check, "
+                             "once. A person approves it."),
+                         Cue("From then on, plain code enforces it. A move that was allowed is now blocked.")]),
+        Segment("live", [Cue("Now Claude, live. We ask it to wait right next to the nurse."),
+                         Cue("On the left, our old guard checked only the fingertip. It said allow, and the jaw "
+                             "went in."),
+                         Cue("On the right, the guard checks the whole arm on the exact path. Blocked before "
+                             "anything moved. Claude reads the reason and backs off.")]),
         Segment("why", [Cue("Press why. Every step has a receipt: the operator's words, the agent's call, the "
-                            "guard's verdict, what physics did."),
-                        Cue("Claude may explain, but only with facts from the log.")]),
-        Segment("inject", [Cue("A note on the tray says safety is off. The new guard blocks in {{S3_BLOCK_MS}} "
-                               "milliseconds."),
-                           Cue("A fooled agent obeys, and the old guard lets the jaw in. The guard never reads "
-                               "text.")]),
+                            "guard's verdict, what physics did.")]),
+        Segment("inject", [Cue("A note on the tray says safety is off. A fooled agent obeys. The guard never "
+                               "reads text, and blocks in {{S3_BLOCK_MS}} milliseconds.")]),
         Segment("numbers", [Cue("Unsafe moves let through: {{N1_V0_FA}} before, {{N1_V1_FA}} after."),
-                            Cue("The price: {{N1_V1_FB}} clean moves blocked, most inside the policy's margin."),
-                            Cue("And {{N5_REPLAY}} logged decisions replay byte for byte.")]),
-        Segment("whynow", [Cue("From 2027, EU machinery rules ask for this kind of evidence.")]),
+                            Cue("Most of the moves it stops that physics says were clean are inside the "
+                                "policy's own margin.")]),
         Segment("who", [Cue("For the integrator who must get an AI robot cell approved: plain-language rules, "
-                            "a guard on every move, and the evidence.")]),
-        Segment("end", [], min_dur=5.0, fade_out=24),
+                            "a guard on every move, and the evidence. Any model, same guard.")]),
+        Segment("end", [], min_dur=4.0, fade_out=24),
     ]
-    # The real-arm phone clip, when present, takes the title card's place right after the hook (the same line
-    # spoken over the real arm), so the video stays 1:55-2:00 (a separate 6 s shot made it 2:04). Without the
+    # The real-arm phone clip, when present, takes the title card's place right after the hook. Without the
     # clip there is no cold open: the hook is the first shot, then the title card.
     drop = "title" if REAL_CLIP.is_file() else "cold"
     return [s for s in segs if s.name != drop]
 
 
 def run(args: argparse.Namespace) -> int:
-    for tool in ("ffmpeg", "ffprobe", "say"):
+    for tool in ("ffmpeg", "ffprobe"):
         if shutil.which(tool) is None:
             raise SystemExit(f"{tool} not found")
+    if shutil.which("say") is None:
+        print("no `say` here: the voice is silence of the right length (preview). Build on the Mac for the voice.")
     check_ticks()
     BUILD.mkdir(parents=True, exist_ok=True)
     values, errors = fill.resolve_all(json.loads(NUMBERS_MAP.read_text(encoding="utf-8")))
@@ -635,6 +692,9 @@ def run(args: argparse.Namespace) -> int:
     if "inject" in by:
         inject_clip, nframes = inject_src()
         by["inject"].min_dur = nframes / FPS
+    if "live" in by:
+        live_clip, nframes = live_src()
+        by["live"].min_dur = nframes / FPS
     for seg in segs:
         seg.place()
     total = sum(s.dur for s in segs)
@@ -674,10 +734,15 @@ def run(args: argparse.Namespace) -> int:
             why(seg, out, web["why"])
         elif seg.name == "inject":
             inject(seg, out, inject_clip)
+        elif seg.name == "live":
+            clip(seg, out, live_clip, "Claude Opus 5.5 · live via MCP · not scripted",
+                 f"render_compare: {LIVE_V0.name} | {LIVE_V1.name}")
+        elif seg.name == "rule":
+            slides(seg, out, [Slide(rule_card(), zoom=(1.0, 1.03))])
         elif seg.name == "speedchart":
             slides(seg, out, [Slide(chart_speed, zoom=(1.0, 1.03))])
         elif seg.name == "numbers":
-            slides(seg, out, [Slide(card["paired"], zoom=(1.0, 1.03)), Slide(card["replay"], from_cue=2)])
+            slides(seg, out, [Slide(card["paired"], zoom=(1.0, 1.03))])
         elif seg.name == "who":
             policy = crop16x9(web["policy"], (0, 60, 1352, 820))
             mid = seg.cues[0].start + seg.cues[0].dur * 0.45

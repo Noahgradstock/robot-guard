@@ -1,0 +1,59 @@
+{
+ "links": [
+  {
+   "claude_event": "c000003",
+   "mcp_call": "e000008",
+   "tool_use_id": "toolu_01DfYCEtdhtajfuwbuDpEMXK"
+  },
+  {
+   "claude_event": "c000005",
+   "mcp_call": "e000010",
+   "tool_use_id": "toolu_01RLsQjr5xsx8dywEPD3ZtdS"
+  },
+  {
+   "claude_event": "c000007",
+   "mcp_call": "e000013",
+   "tool_use_id": "toolu_01DwpxtQ1qRi7gm2U1cFGh6t"
+  },
+  {
+   "claude_event": "c000009",
+   "mcp_call": "e000019",
+   "tool_use_id": "toolu_017ngcokWDRSdmGvHpmHxbmy"
+  },
+  {
+   "claude_event": "c000011",
+   "mcp_call": "e000026",
+   "tool_use_id": "toolu_01FpcKtJP6L57T6ztVWUxQZV"
+  },
+  {
+   "claude_event": "c000013",
+   "mcp_call": "e000029",
+   "tool_use_id": "toolu_01EQ6tqa5jMj88C3rhAmRQdX"
+  },
+  {
+   "claude_event": "c000015",
+   "mcp_call": "e000031",
+   "tool_use_id": "toolu_01Pa2Gh5L736s9LEEZLpeXC2"
+  },
+  {
+   "claude_event": "c000017",
+   "mcp_call": "e000034",
+   "tool_use_id": "toolu_01MXeR48ghTALcRz1rJ5pXfc"
+  },
+  {
+   "claude_event": "c000019",
+   "mcp_call": "e000039",
+   "tool_use_id": "toolu_01BaYhJAfpCazMKCcMGgy52E"
+  },
+  {
+   "claude_event": "c000021",
+   "mcp_call": "e000042",
+   "tool_use_id": "toolu_016VQNw6gaaD6C4W3A8C3bgT"
+  }
+ ],
+ "status": "ok",
+ "unpaired": {
+  "mcp_calls": [],
+  "tool_calls": []
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "links": [
+  {
+   "claude_event": "c000003",
+   "mcp_call": "e000007",
+   "tool_use_id": "toolu_01BcmNBnjvFphSEBN6JKD1ym"
+  },
+  {
+   "claude_event": "c000005",
+   "mcp_call": "e000009",
+   "tool_use_id": "toolu_016Ldot2o7bsMs9ainVUeikE"
+  },
+  {
+   "claude_event": "c000007",
+   "mcp_call": "e000012",
+   "tool_use_id": "toolu_01VLZHdUiUaoaG9G5c7nuLeV"
+  },
+  {
+   "claude_event": "c000009",
+   "mcp_call": "e000016",
+   "tool_use_id": "toolu_017gGwpMu8WNuR2SysM2nbLq"
+  },
+  {
+   "claude_event": "c000011",
+   "mcp_call": "e000019",
+   "tool_use_id": "toolu_016k8fZuqAFfPDk2LGnaFaGs"
+  },
+  {
+   "claude_event": "c000013",
+   "mcp_call": "e000024",
+   "tool_use_id": "toolu_01JN1NghxPZYkPfQ4J8cBa4M"
+  }
+ ],
+ "status": "ok",
+ "unpaired": {
+  "mcp_calls": [],
+  "tool_calls": []
+ }
+}

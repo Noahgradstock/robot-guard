@@ -1,2 +1,5 @@
 # Internal notes stay in the private repo: `git archive` and docs/internal/make_public_snapshot.py skip them.
 /docs/internal export-ignore
+# Isak's working notes for the day (status log and video script) stay at the root for him, out of the public copy.
+/LIVE.md export-ignore
+/MANUS.md export-ignore

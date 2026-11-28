@@ -1,0 +1,24 @@
+{
+  "source": "bare.txt",
+  "unsupported": [],
+  "rules": [
+    {
+      "id": "R1",
+      "type": "no_release_over",
+      "text": "Never drop anything on the sterile tray.",
+      "region": "tray"
+    },
+    {
+      "id": "R2",
+      "type": "min_height",
+      "text": "Never go lower than 1 cm above the table.",
+      "z": 0.01
+    },
+    {
+      "id": "R3",
+      "type": "max_speed",
+      "text": "Never move faster than 20 cm per second.",
+      "limit": 0.2
+    }
+  ]
+}

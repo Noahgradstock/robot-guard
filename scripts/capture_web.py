@@ -77,6 +77,8 @@ def chrome(shell: Path, url: str, size: tuple[int, int], extra: list[str], budge
                "--disable-extensions", "--disable-background-networking", "--force-device-scale-factor=1",
                f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}",
                f"--virtual-time-budget={budget_ms}", *extra, url]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:   # a cloud container runs as root; Chrome needs this
+            cmd.insert(1, "--no-sandbox")
         return subprocess.run(cmd, capture_output=True, timeout=TIMEOUT_S, check=False)
 
 

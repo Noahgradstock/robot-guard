@@ -1,0 +1,11 @@
+$ uv run python scripts/live_rule.py "Keep at least 10 cm away from the nurse."
+# Claude compiles the sentence once. No tools, not in the control loop.
++ R7  [keep_out]  "Keep at least 10 cm away from the nurse."
+    zone = nurse zone ('person'), margin = 10 cm
+    6 rules unchanged, 1 added. Nothing removed or relaxed.
+Approve R7 and the new policy (7 rules)? [y/N]: y
+# Same scene, same calls, old policy -> new policy
+  move_to(0.15, -0.179, 0.12)   BLOCK R1  ->  BLOCK R7
+  move_to(0.15, -0.12, 0.12)    ALLOW     ->  BLOCK R7   <- the new rule
+  fixed_jaw comes within 6.8 cm of the nurse zone (margin 10 cm)
+# No code changed, only the approved policy.

@@ -77,13 +77,20 @@ def build_prompt(text: str) -> str:
 
 
 def ask_claude(prompt: str, model: str | None = None) -> str:
-    cmd = ["claude", "-p", "--output-format", "text"]
+    from .budget import budget_args, record
+
+    cmd = ["claude", "-p", "--output-format", "json"] + budget_args()
     if model:
         cmd += ["--model", model]
     out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=180)
-    if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or "claude -p failed")
-    return out.stdout
+    try:
+        res = json.loads(out.stdout)
+    except json.JSONDecodeError:
+        res = {}
+    record(res.get("total_cost_usd"), "compile")
+    if out.returncode != 0 or res.get("is_error"):
+        raise RuntimeError(out.stderr.strip() or str(res.get("result")) or "claude -p failed")
+    return str(res.get("result", ""))
 
 
 def compile_text(text: str, model: str | None = None) -> tuple[Policy, list[dict], dict]:
@@ -265,8 +272,14 @@ def ask_claude_once(system: str, prompt: str, *, model: str | None = None,
     asked = model or "claude-code default"
     if exe is None:
         return ClaudeReply(None, asked, problem="missing", detail="`claude` is not on PATH")
+    from .budget import BudgetExceeded, budget_args, record
+
+    try:
+        cap_args = budget_args()
+    except BudgetExceeded as e:
+        return ClaudeReply(None, asked, problem="failed", detail=str(e))
     argv = [exe, "-p", "--output-format", "json", "--tools", "", "--strict-mcp-config",
-            "--no-session-persistence", "--system-prompt", system]
+            "--no-session-persistence", "--system-prompt", system] + cap_args
     if model:
         argv += ["--model", model]
     t0 = time.monotonic()
@@ -301,6 +314,7 @@ def ask_claude_once(system: str, prompt: str, *, model: str | None = None,
         kind = "auth" if _AUTH_RE.search(err + " " + stdout[:500]) else "failed"
         return ClaudeReply(None, asked, raw=raw, stderr=err, returncode=code, duration_ms=ms,
                            problem=kind, detail=(err or stdout.strip())[:300] or f"exit {code}")
+    record(out.get("total_cost_usd"), "compile_rule")
     result = out.get("result")
     used = _model_of(out, model)
     if out.get("is_error") or code != 0 or not isinstance(result, str):

@@ -1,0 +1,54 @@
+{
+ "backend": "sim",
+ "body_checker": "mj-geomdistance",
+ "enforced": true,
+ "files": [
+  "manifest.json",
+  "events.jsonl",
+  "state.jsonl",
+  "summary.json",
+  "recording.rrd",
+  "seal.json"
+ ],
+ "git_dirty": false,
+ "git_sha": "3a2c622442826fd8c6e3196603ffc5ab057c1339",
+ "guard_code_sha256": "a3060d29990d953a1258901f39602566a8040b9460a2def59aa9eab42c119c3b",
+ "guard_impl": "v1",
+ "limits": {
+  "a_max": 0.5,
+  "ik_err_max": 0.002,
+  "near_miss": 0.02,
+  "qd_max": [
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5
+  ],
+  "speed_min": 0.005,
+  "step": 0.005,
+  "target_norm_max": 0.6,
+  "track_err_max": 0.015,
+  "v_max": 0.25
+ },
+ "mjcf_sha256": "982c02c027ec0c62d3459d0a6eb00dfb7dc13a451992e72ce99addc71f209805",
+ "model": "claude-opus-5-5",
+ "policy_approval": {
+  "at": "2026-11-28T05:55:36+00:00",
+  "by": "demo-operator (night build)"
+ },
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rate_hz": 20,
+ "rig_id": "so101-sim",
+ "run": "20261128-055602-nurse-live-claude-v1",
+ "scene_sha256": "c8e998bae9c5b7b5ecb9d0e1687bef73e3702b1beb4ee3ee3089a08e009abe83",
+ "schema": 1,
+ "seed": 7,
+ "shadows": [],
+ "t_wall": "2026-11-28T05:56:08.557184Z",
+ "task": "The nurse will pass you an instrument. Open the gripper and wait at the hand-over point (0.15, -0.179, 0.12), right next to her.",
+ "units": {
+  "angle": "rad",
+  "len": "m"
+ }
+}

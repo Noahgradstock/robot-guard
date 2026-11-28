@@ -1,0 +1,15 @@
+<mujoco model="robot-guard-scene-nurse">
+  <!-- The same work cell with a nurse standing in her zone, for the chat demo (scripts/chat.py --nurse).
+       She has no physical effect (contype 0): the chat's contact witness reports when the arm touches her. -->
+  <include file="scene.xml"/>
+  <worldbody>
+    <body name="nurse" pos="0.25 -0.31 0">
+      <geom name="nurse_legs" type="capsule" fromto="0 0 0.0 0 0 0.12" size="0.05" rgba="0.25 0.45 0.65 1" contype="0" conaffinity="0"/>
+      <geom name="nurse_torso" type="capsule" fromto="0 0 0.12 0 0 0.24" size="0.065" rgba="0.35 0.65 0.75 1" contype="0" conaffinity="0"/>
+      <geom name="nurse_head" type="sphere" pos="0 0 0.30" size="0.045" rgba="0.93 0.78 0.66 1" contype="0" conaffinity="0"/>
+      <geom name="nurse_arm" type="capsule" fromto="-0.03 0.04 0.21 -0.02 0.09 0.14" size="0.018" rgba="0.93 0.78 0.66 1" contype="0" conaffinity="0"/>
+    </body>
+    <body name="camtarget" pos="0.25 -0.12 0.13"/>
+    <camera name="demo" mode="targetbody" target="camtarget" pos="0.78 0.06 0.62" fovy="40"/>
+  </worldbody>
+</mujoco>

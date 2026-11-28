@@ -15,6 +15,7 @@ Honest notes for the demo:
 from __future__ import annotations
 
 import math
+import os
 import pathlib
 import threading
 from collections.abc import Callable
@@ -49,7 +50,9 @@ class SimRobot:
     backend = "sim"
 
     def __init__(self, render: bool = True, width: int = 640, height: int = 480):
-        self.m = mujoco.MjModel.from_xml_path(str(SCENE))
+        # ROBOT_GUARD_SCENE swaps in another scene file of the same cell (scene_nurse.xml for the chat demo).
+        scene = os.environ.get("ROBOT_GUARD_SCENE") or str(SCENE)
+        self.m = mujoco.MjModel.from_xml_path(scene)
         self.d = mujoco.MjData(self.m)
         self.dt = SUBSTEPS * self.m.opt.timestep  # control tick, s (20 Hz)
         self.tick = 0  # control ticks since construction; never reset

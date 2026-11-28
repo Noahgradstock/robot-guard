@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from robot_guard.blackbox.llm import ClaudeLog, link, parse_result, read_chain  # noqa: E402
+from robot_guard.budget import budget_args, record  # noqa: E402
 from robot_guard.blackbox.schema import RUN_ID_RE  # noqa: E402
 
 EXIT_NO_CLAUDE = 3
@@ -76,7 +77,7 @@ def server_env(run_id: str, name: str, task: str, *, guard: str, shadow: str | N
 def claude_command(task: str, config_path: Path, model: str | None) -> list[str]:
     cmd = ["claude", "-p", task, "--mcp-config", str(config_path), "--strict-mcp-config",
            "--allowedTools", "mcp__robot__*", "--append-system-prompt", SYSTEM,
-           "--output-format", "stream-json", "--verbose"]
+           "--output-format", "stream-json", "--verbose"] + budget_args()
     return cmd + (["--model", model] if model else [])
 
 
@@ -204,7 +205,9 @@ def run(task: str, guard: str = "v1", *, name: str | None = None, model: str | N
         tee.log.close()
     result = (tee.log.result if tee.log is not None else tee.unlogged_result()) or {}
     if result:
-        out.update(report=result["result"], is_error=result["is_error"], auth_failed=result["auth_failed"])
+        out.update(report=result["result"], is_error=result["is_error"], auth_failed=result["auth_failed"],
+                   cost_usd=result.get("total_cost_usd"))
+    record(result.get("total_cost_usd") if result else None, f"run_task {run_id}")
     if server_started:
         out["run_ended"] = _run_ended(run_dir, 15.0)
         out["links"] = link(run_dir)["status"]

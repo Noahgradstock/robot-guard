@@ -1,0 +1,31 @@
+{
+ "files": {
+  "claude.jsonl": {
+   "count": 24,
+   "head": "808dcf35e59a5b32f387064772e27f7246468222384da7d66303283da44fc00b",
+   "sha256": "aa6418aef64cf4d939ba13b8e8ec7c49a448ff4a3053f73e94ae3980056f0d65"
+  },
+  "events.jsonl": {
+   "count": 47,
+   "head": "e658b8ff38361dbe071933bbdf40a4e08fc642400b63487c456fe963689d5372",
+   "sha256": "a7f1601ace9d673a999c6d98c9400f79f52047bdc61bb924e8c5d475462f9f83"
+  },
+  "manifest.json": {
+   "sha256": "269ed88579eb89e8910a368a80dc63a22d2f12abb7bde6568cf68e442ee452a8"
+  },
+  "recording.rrd": {
+   "sha256": "c187ee259784b39529dde01472bbe0d94fe16852d2ba1573fe965236108a652b"
+  },
+  "state.jsonl": {
+   "count": 203,
+   "head": "28b1689ce3bf9d6d1f6dd9412833a6fff7c60ab23a7680abdd01f914ae0c6787",
+   "sha256": "b74379295bb115de3978a4da3e69f95d01807acafa1dc2b11e9a3d61620e71f7"
+  }
+ },
+ "pubkey": "4M6ruiE5iOVnNxzDplJyp8Z1GZI+ZDDHC7HAtksHcd4=",
+ "pubkey_fpr": "sha256:835404750c55b38e4822a3b4134588525ab39cb96d1314675a5891fa5b80b242",
+ "run": "20261128-055657-nurse-live-claude-v0",
+ "sealed_at": "2026-11-28T05:58:03.451444Z",
+ "sig": "DZGZElERBNrjNjHfY75s5rwJEfv59NY2RLxUY0pQO+2Hhs7m18sDE2hrGqfLr4PSrAom6wu/WSHSTj73Jf9vDw==",
+ "v": 1
+}
