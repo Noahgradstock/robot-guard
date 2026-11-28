@@ -35,7 +35,7 @@ hand inside the nurse's space. This is how we caught it, and fixed it, in one ni
 
 *[point at the red jaw in the picture]*
 
-**Noa:** Today's guards check the text of a plan, or one point: the fingertip. The arm is not a
+**Noa:** Our first guard checked one point: the fingertip. The arm is not a
 point. Here the tip stayed {{S1_TIP_CM}} centimetres outside, so the guard said allow, and the open
 jaw went {{S1_JAW_CM}} centimetres inside. The closest open-source project found the same in its own
 tests: 84 of 201 accepted plans.

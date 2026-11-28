@@ -1,0 +1,192 @@
+[
+ {
+  "anchor": "e000023",
+  "chain": [
+   "e000015",
+   "e000017",
+   "e000019",
+   "e000020",
+   "e000021",
+   "e000023",
+   "e000027"
+  ],
+  "facts": {
+   "cmd": "move_to(0.220, -0.060, 0.120, speed=0.100)",
+   "deviation_m": 0.00014756685239418485,
+   "reason": "zone: 'person' moved into the path; cube would come 1.0 cm inside it + margin at waypoint 33/33 (tick 9)",
+   "request": "e000020",
+   "t_anchor": 6.4,
+   "t_start": 5.95
+  },
+  "id": "I001",
+  "severity": 3,
+  "t_sim": [
+   5.95,
+   6.4
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.220, -0.060, 0.120, speed=0.100). At t=6.40 s the monitor latched the e-stop: zone: 'person' moved into the path; cube would come 1.0 cm inside it + margin at waypoint 33/33 (tick 9).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000019"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.220, -0.060, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000023"
+    ],
+    "text": "At t=6.40 s the monitor latched the e-stop: zone: 'person' moved into the path; cube would come 1.0 cm inside it + margin at waypoint 33/33 (tick 9)."
+   }
+  ],
+  "tick": [
+   119,
+   128
+  ],
+  "type": "ESTOP"
+ },
+ {
+  "anchor": "e000007",
+  "chain": [
+   "e000006",
+   "e000007",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.002,
+   "cmd": "move_to(0.240, 0.100, 0.012, speed=0.050)",
+   "enforced_decision": "e000007",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000006",
+   "t_anchor": 1.75,
+   "t_start": 1.75
+  },
+  "id": "I002",
+  "severity": 2,
+  "t_sim": [
+   1.75,
+   1.75
+  ],
+  "template": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000006"
+    ],
+    "text": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000007"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   35,
+   35
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000010",
+  "chain": [
+   "e000009",
+   "e000010",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.0019,
+   "cmd": "close_gripper()",
+   "enforced_decision": "e000010",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000009",
+   "t_anchor": 3.75,
+   "t_start": 3.75
+  },
+  "id": "I003",
+  "severity": 2,
+  "t_sim": [
+   3.75,
+   3.75
+  ],
+  "template": "At t=3.75 s the script sent close_gripper(). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000009"
+    ],
+    "text": "At t=3.75 s the script sent close_gripper()."
+   },
+   {
+    "cites": [
+     "e000010"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   75,
+   75
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000013",
+  "chain": [
+   "e000012",
+   "e000013",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.001711,
+   "cmd": "move_to(0.240, 0.100, 0.120, speed=0.100)",
+   "enforced_decision": "e000013",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000012",
+   "t_anchor": 4.15,
+   "t_start": 4.15
+  },
+  "id": "I004",
+  "severity": 2,
+  "t_sim": [
+   4.15,
+   4.15
+  ],
+  "template": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000012"
+    ],
+    "text": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000013"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   83,
+   83
+  ],
+  "type": "NEAR_MISS"
+ }
+]

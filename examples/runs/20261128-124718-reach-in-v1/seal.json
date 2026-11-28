@@ -1,0 +1,26 @@
+{
+ "files": {
+  "events.jsonl": {
+   "count": 49,
+   "head": "c8f162a308c0f13523e8908ea9dd90f4bdf96a782c2d2441065d412a06fa90ca",
+   "sha256": "806ff3159c83b2fc52bc1ba765697d9702363fcf4a127b18d72ca3ad4e0a5372"
+  },
+  "manifest.json": {
+   "sha256": "e3422ab4d6bc25c7ba9f1e32ccba394675529b6457258c6aa0e0a6ca6a28ddfc"
+  },
+  "recording.rrd": {
+   "sha256": "a403ccbfa7e1accfd06baa0bca781cc343f93d6574bcba66ec672007ae1147a8"
+  },
+  "state.jsonl": {
+   "count": 233,
+   "head": "6f81c4efd5680c982801a685a60f72ef08740742a32e9d9fef00006eaed00599",
+   "sha256": "13cc4abebd28bdb36c12fbc40b11c883a4c5e1a5891a48f50cff535fdb91033f"
+  }
+ },
+ "pubkey": "nBjhxUbfYGKpwmEs9snpxS7TNr+75cCIBKnG4gSblvE=",
+ "pubkey_fpr": "sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237",
+ "run": "20261128-124718-reach-in-v1",
+ "sealed_at": "2026-11-28T11:47:19.919972Z",
+ "sig": "9/qsxBoYs0CaIWwd9gwazv1SBhx6jC5d/bSCCDDOw4CFHKpNEyvQTksd2m8qeGvCaRLOd9ZaRBRfF3DIK2nKDQ==",
+ "v": 1
+}

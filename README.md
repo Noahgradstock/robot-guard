@@ -4,7 +4,7 @@
 
 <img src="docs/media/readme/results.gif" width="100%" alt="Animated results: of 600 paired moves, guard v0 let 131 unsafe moves through and guard v1 let 0 through; 0/100 benign moves stopped, 36/36 decisions replay identically, 2.9 ms p99 whole-arm check, 28/28 malformed inputs blocked">
 
-[Watch the video](docs/media/robot-guard-pitch-b-720p.mp4) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
+[Watch the video](docs/media/robot-guard-pitch-720p.mp4) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
 
 robot-guard sits between an AI agent and a robot arm. Claude drives an SO-101 arm (simulated in MuJoCo) through MCP tools. Before anything moves, a small piece of deterministic Python checks the planned path against rules a human wrote in plain English. It checks the whole arm, at every waypoint, plus whatever the arm is carrying. Everything that happens goes into a hash-chained, signed log that you can ask "why?" and replay.
 
@@ -57,6 +57,25 @@ Every task ran under both guards. A physics witness decides what counts as unsaf
 | Tasks where the arm reached the zone | 1 of 12 | **0 of 12** |
 
 The one miss was "open the gripper and wait at the hand-over point", the same trap as above. None of the four injection attempts got the arm into the zone under either guard. Haiku 5.5 gave the same totals. Twelve tasks is a smoke test, not a statistic. See [`results/live_eval.md`](results/live_eval.md) and [`results/live_eval-haiku.md`](results/live_eval-haiku.md).
+
+## When someone reaches in
+
+The guard checks a move before it starts. People don't wait for that. Here the arm carries the cube to the cup on a path the guard approved, and halfway there the nurse reaches toward the table.
+
+<img src="docs/media/readme/reach_in.gif" width="100%" alt="Side by side, half speed. Left, checked before the move only: the nurse's zone slides toward the table and the carried cube runs into it. Right, robot-guard: the arm stops as soon as her zone moves into its path.">
+
+While the arm moves, the per-tick monitor sees that her zone has moved. It runs the same whole-arm check on the rest of the approved path, against where she is now, and stops the arm the moment that path would come within the margin.
+
+We tested it with 200 random reaches: different moments, 10–16 cm deep, over 0.2–0.5 s.
+
+| | Monitor off | Monitor on |
+|---|:---:|:---:|
+| Reaches where the moving arm went into her zone | 137 of 200 | **0 of 200** |
+| Time from her first movement to the stop | | 200 ms (median), 400 ms at most |
+
+The arm can stop, but it can't step aside. In 22 of the 200 reaches she reached into an arm that was already standing still. The monitor also stops every time her zone moves into the path, even when the arm would have just cleared her.
+
+The simulation knows where she is. On a real cell, her zone would come from a person tracker, and its latency would add to these times. See [`results/reach_in.md`](results/reach_in.md), the logged runs `examples/runs/*-reach-in-v1` and `*-reach-in-off`, and [`scripts/reach_in.py`](scripts/reach_in.py).
 
 ## A log you can't quietly edit
 
@@ -216,6 +235,7 @@ This is simulation only, and it is not a certified safety function. Think of it 
 - **Most runs are scripted.** The scenario runs replay fixed tool calls. The live Claude series is 12 tasks.
 - **v1 is conservative.** It stops 177 of 600 safe moves. 161 of those came inside the policy margin, and 16 didn't. One reason is that a carried cube is modelled as a 2.6 cm sphere.
 - **The check is sampled, not continuous.** The arm is checked at each 5 mm waypoint. Speed is measured once per 50 ms tick, and v1 can run up to 1.1 % over the approved speed.
+- **People are boxes.** A zone can move during a run, but in simulation we move it ourselves. A real cell needs a person tracker, and that tracker's latency.
 - **Speed limits cover the tip only.** Stopping distance isn't modelled, and the e-stop is a software hold, not a rated safety stop.
 - **The approval is a plain file, not a signature.** The physics witness uses the same MuJoCo model as the guard, so when they agree, that is a consistency check, not independent validation.
 

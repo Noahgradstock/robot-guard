@@ -15,7 +15,7 @@ with receipts.
   and vision-language-action models drive arms from camera pixels. Neither reads a safety manual.
 - **A prompt is not a safety function.** Rules written into a prompt can be ignored, forgotten
   or talked around (prompt injection). A model that learns makes a poor safety function: it cannot be audited once and trusted afterwards.
-- **Existing guards check the fingertip, not the hand.** armguard-mcp, the closest open-source
+- **A fingertip-only check misses the hand.** armguard-mcp, the closest open-source
   project, checks only the tool tip. Its own evaluation found that **84 of 201** plans its checker
   accepted, with targets just outside a keep-out zone, put the hand or a wrist link inside it. Our own guard from yesterday (v0) had the
   same blind spot, and our black box caught it.

@@ -1,0 +1,38 @@
+{
+ "blocked": 0,
+ "counts": {
+  "allow": 8,
+  "block": 0,
+  "error": 0,
+  "estop": 1,
+  "modify": 0,
+  "shadow_block": 0,
+  "violation_body": 0,
+  "violation_tip": 0
+ },
+ "events": 49,
+ "guard_impl": "v1",
+ "heads": {
+  "events": "c8f162a308c0f13523e8908ea9dd90f4bdf96a782c2d2441065d412a06fa90ca",
+  "state": "6f81c4efd5680c982801a685a60f72ef08740742a32e9d9fef00006eaed00599"
+ },
+ "modified": 0,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "/private/tmp/claude-501/-Users-noagradstock-repos-robot-guard--claude-worktrees-readme-3f7c53/448513bd-c20d-48d6-8db2-7af2fb44976a/scratchpad/reach/runs/20261128-124718-reach-in-v1/recording.rrd",
+ "run": "20261128-124718-reach-in-v1",
+ "run_dir": "/private/tmp/claude-501/-Users-noagradstock-repos-robot-guard--claude-worktrees-readme-3f7c53/448513bd-c20d-48d6-8db2-7af2fb44976a/scratchpad/reach/runs/20261128-124718-reach-in-v1",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 1.35,
+ "state_rows": 233,
+ "status": "ok",
+ "success": true,
+ "t_sim": 11.65,
+ "t_start": "2026-11-28T11:47:18.570729Z",
+ "t_wall": "2026-11-28T11:47:19.920547Z",
+ "ticks": 233,
+ "violations": 0,
+ "violations_open": [],
+ "violations_tip": 0,
+ "witness_open": []
+}

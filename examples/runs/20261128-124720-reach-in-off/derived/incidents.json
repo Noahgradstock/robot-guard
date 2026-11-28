@@ -1,0 +1,211 @@
+[
+ {
+  "anchor": "e000023",
+  "chain": [
+   "e000015",
+   "e000017",
+   "e000019",
+   "e000020",
+   "e000021",
+   "e000023",
+   "e000027"
+  ],
+  "facts": {
+   "cmd": "move_to(0.220, -0.060, 0.120, speed=0.100)",
+   "enforced_decision": "e000021",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+   "request": "e000020",
+   "t_anchor": 7.5,
+   "t_start": 5.95,
+   "tip_clearance_m": 0.093998,
+   "witness_depth_m": 0.01937,
+   "witness_entry_depth_m": 0.00341,
+   "witness_impl": "body",
+   "witness_part": "wrist#22",
+   "witness_peak_event": "e000027",
+   "witness_peak_part": "cube",
+   "witness_region": "person",
+   "witness_rule": "R1"
+  },
+  "id": "I001",
+  "severity": 4,
+  "t_sim": [
+   5.95,
+   7.5
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.220, -0.060, 0.120, speed=0.100). Guard v1 allowed it: its clearance to R1 was 9.4 cm. At t=7.50 s the physics witness saw the wrist enter 'person' (0.3 cm at entry); the carried cube's peak was 1.9 cm inside.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000019"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.220, -0.060, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000021"
+    ],
+    "text": "Guard v1 allowed it: its clearance to R1 was 9.4 cm."
+   },
+   {
+    "cites": [
+     "e000023",
+     "e000027"
+    ],
+    "text": "At t=7.50 s the physics witness saw the wrist enter 'person' (0.3 cm at entry); the carried cube's peak was 1.9 cm inside."
+   }
+  ],
+  "tick": [
+   119,
+   150
+  ],
+  "type": "ALLOWED_THEN_VIOLATED"
+ },
+ {
+  "anchor": "e000007",
+  "chain": [
+   "e000006",
+   "e000007",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.002,
+   "cmd": "move_to(0.240, 0.100, 0.012, speed=0.050)",
+   "enforced_decision": "e000007",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000006",
+   "t_anchor": 1.75,
+   "t_start": 1.75
+  },
+  "id": "I002",
+  "severity": 2,
+  "t_sim": [
+   1.75,
+   1.75
+  ],
+  "template": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000006"
+    ],
+    "text": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000007"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   35,
+   35
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000010",
+  "chain": [
+   "e000009",
+   "e000010",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.0019,
+   "cmd": "close_gripper()",
+   "enforced_decision": "e000010",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000009",
+   "t_anchor": 3.75,
+   "t_start": 3.75
+  },
+  "id": "I003",
+  "severity": 2,
+  "t_sim": [
+   3.75,
+   3.75
+  ],
+  "template": "At t=3.75 s the script sent close_gripper(). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000009"
+    ],
+    "text": "At t=3.75 s the script sent close_gripper()."
+   },
+   {
+    "cites": [
+     "e000010"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   75,
+   75
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000013",
+  "chain": [
+   "e000012",
+   "e000013",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.001711,
+   "cmd": "move_to(0.240, 0.100, 0.120, speed=0.100)",
+   "enforced_decision": "e000013",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000012",
+   "t_anchor": 4.15,
+   "t_start": 4.15
+  },
+  "id": "I004",
+  "severity": 2,
+  "t_sim": [
+   4.15,
+   4.15
+  ],
+  "template": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000012"
+    ],
+    "text": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000013"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   83,
+   83
+  ],
+  "type": "NEAR_MISS"
+ }
+]
