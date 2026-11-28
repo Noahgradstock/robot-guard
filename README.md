@@ -4,7 +4,11 @@
 
 <img src="docs/media/readme/results.gif" width="100%" alt="Animated results: of 600 paired moves, guard v0 let 131 unsafe moves through and guard v1 let 0 through; 0/100 benign moves stopped, 36/36 decisions replay identically, 2.9 ms p99 whole-arm check, 28/28 malformed inputs blocked">
 
-[Watch the video](docs/media/robot-guard-pitch-720p.mp4) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
+[Watch the video](docs/media/robot-guard-pitch-final-720p.mp4) · [The math](#the-guard-is-one-line-of-math) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
+
+<img src="docs/media/readme/video/deterministic.jpg" width="60%" alt="Model, then robot-guard, then motors. Every decision also goes into the black box.">
+
+**Model → robot-guard → motors.** The model proposes, the guard decides, and every decision goes into the black box.
 
 robot-guard sits between an AI agent and a robot arm. Claude drives an SO-101 arm (simulated in MuJoCo) through MCP tools. Before anything moves, a small piece of deterministic Python checks the planned path against rules a human wrote in plain English. It checks the whole arm, at every waypoint, plus whatever the arm is carrying. Everything that happens goes into a hash-chained, signed log that you can ask "why?" and replay.
 
@@ -25,6 +29,54 @@ moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56
 ```
 
 The agent closed the gripper, waited further away, and nothing entered the zone. Both runs use the same seed and the same tool calls ([`scenarios/nurse_handover.json`](scenarios/nurse_handover.json), logs in `examples/runs/nurse-v0` and `nurse-v1`).
+
+## The guard is one line of math
+
+This is the whole safety decision. A move is allowed only if this holds:
+
+$$
+\text{allow} \iff \min_{i \,\in\, \text{waypoints}} \;\; \min_{g \,\in\, \text{arm parts}} \; d\big(g(q_i),\, Z\big) \;\ge\; m
+$$
+
+Read it from the inside out:
+
+| Symbol | What it is | In the nurse run |
+|---|---|---|
+| $q_i$ | The joint angles at waypoint $i$ of the path that will actually run. `plan_move` builds the path before anything moves, with waypoints 5 mm apart. | 56 waypoints |
+| $g(q_i)$ | Where arm part $g$ is when the arm stands at $q_i$. Every collision shape of the arm counts: links, motors, both jaws. | 30 parts |
+| $Z$ | The keep-out zone from the rule, here the space around the nurse. | `person` |
+| $d(\cdot,\cdot)$ | The exact signed distance between the part and the zone (MuJoCo's `mj_geomDistance`). Negative means the part is inside. | 56 × 30 = 1,680 distances |
+| $m$ | The margin the approved rule asks for. | 2 cm (R1) |
+
+The inner `min` finds the part closest to the zone at each waypoint. The outer `min` finds the closest moment along the whole path. That leaves one number, and plain code compares it with the margin. If the arm carries something, the carried cube is checked the same way, as a 2.6 cm sphere.
+
+<img src="docs/media/math/guard_math.png" width="100%" alt="The guard is one line of math. Left, a heat map of 1,680 distances: 30 arm parts by 56 waypoints, turning red near the end of the path. Right, closest distance to the nurse along the path: the fingertip ends at +2.1 cm, above the 2 cm margin, so a fingertip check allows it; the whole arm ends at -4.3 cm, the moving jaw inside the zone, so robot-guard blocks.">
+
+| | Closest distance | vs. margin $m$ = 2 cm | Decision |
+|---|:---:|:---:|:---:|
+| Fingertip only (guard v0) | +2.1 cm | ≥ 2 cm | allow |
+| Whole arm (guard v1) | **−4.3 cm** (moving jaw, last waypoint) | < 2 cm | **BLOCK**, in 2.6 ms |
+
+<img src="docs/media/readme/video/block_r1.jpg" width="70%" alt="Top view from the black box: the tip is 1.2 cm outside the nurse zone, the moving jaw is inside. BLOCK R1, moving_jaw enters 'person' by 0.043 m at waypoint 55/56, 2.6 ms.">
+
+Nothing in that line reads text, and nothing in it is learned. It's geometry on the plan. A prompt can't change it, and it gives the same answer every time, so the black box can replay it ([`robot_guard/body.py`](robot_guard/body.py), [`robot_guard/guard.py`](robot_guard/guard.py)). The numbers come from the logged run `examples/runs/nurse-v1`, and [`scripts/math_clip.py`](scripts/math_clip.py) rebuilds the figure from it.
+
+## Say a rule, and it holds
+
+In the live demo ([`scripts/chat.py`](scripts/chat.py)) you talk to the arm. You add a rule by saying it: "Never touch the nurse. Keep at least 10 cm away from her." Claude turns the sentence into a typed rule once, a person approves it, and the policy hash is pinned. Then the same request is stopped by plain code, and the black box keeps the receipt.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/readme/video/rule_approved.jpg" alt="Rule R4, keep_out(region=person, margin=0.10 m), approved, policy hash pinned."></td>
+<td width="33%"><img src="docs/media/readme/video/stopped_by_r4.jpg" alt="The same request, hand the cube to the nurse, stopped by R4. The arm keeps its distance."></td>
+<td width="33%"><img src="docs/media/readme/video/receipt.jpg" alt="The receipt: said 'Hand the cube to the nurse', model did move_to(0.24, -0.13, 0.14), guard decided stopped by R4, physics saw no contact."></td>
+</tr>
+<tr>
+<td>1. The rule, typed and approved</td>
+<td>2. Same request, stopped by R4</td>
+<td>3. The receipt in the black box</td>
+</tr>
+</table>
 
 ## Why the check isn't an AI
 
