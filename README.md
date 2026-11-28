@@ -34,9 +34,9 @@ The agent closed the gripper, waited further away, and nothing entered the zone.
 
 This is the whole safety decision. A move is allowed only if this holds:
 
-$$
-\text{allow} \iff \min_{i \,\in\, \text{waypoints}} \;\; \min_{g \,\in\, \text{arm parts}} \; d\big(g(q_i),\, Z\big) \;\ge\; m
-$$
+```math
+\text{allow} \iff \min_{i \in \text{waypoints}} \quad \min_{g \in \text{arm parts}} \quad d\big(g(q_i), Z\big) \ge m
+```
 
 Read it from the inside out:
 
