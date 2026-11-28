@@ -4,7 +4,7 @@
 
 <img src="docs/media/readme/results.gif" width="100%" alt="Animated results: of 600 paired moves, guard v0 let 131 unsafe moves through and guard v1 let 0 through; 0/100 benign moves stopped, 36/36 decisions replay identically, 2.9 ms p99 whole-arm check, 28/28 malformed inputs blocked">
 
-[Watch the 2-minute video](docs/media/robot-guard-pitch-b-720p.mp4) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
+[Watch the video](docs/media/robot-guard-pitch-b-720p.mp4) · [Technical write-up](docs/TECHNICAL.md) · [Quickstart](#quickstart)
 
 robot-guard sits between an AI agent and a robot arm. Claude drives an SO-101 arm (simulated in MuJoCo) through MCP tools. Before anything moves, a small piece of deterministic Python checks the planned path against rules a human wrote in plain English. It checks the whole arm, at every waypoint, plus whatever the arm is carrying. Everything that happens goes into a hash-chained, signed log that you can ask "why?" and replay.
 

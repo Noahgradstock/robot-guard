@@ -3,3 +3,6 @@
 # Isak's working notes for the day (status log and video script) stay at the root for him, out of the public copy.
 /LIVE.md export-ignore
 /MANUS.md export-ignore
+# Any other note at the root (FILMA.md and the next one) also stays private; only README.md is published.
+/*.md export-ignore
+/README.md -export-ignore
