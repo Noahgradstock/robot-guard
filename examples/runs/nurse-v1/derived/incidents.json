@@ -1,0 +1,52 @@
+[
+ {
+  "anchor": "e000017",
+  "chain": [
+   "e000006",
+   "e000015",
+   "e000016",
+   "e000017",
+   "e000020"
+  ],
+  "facts": {
+   "cmd": "move_to(0.150, -0.179, 0.120, speed=0.050)",
+   "depth_m": 0.063089,
+   "enforced_decision": "e000017",
+   "enforced_impl": "v1",
+   "enforced_rule": "R1",
+   "enforced_verdict": "block",
+   "latency_us": 2647,
+   "part": "moving_jaw_so101_v1#44",
+   "reason": "moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56",
+   "request": "e000016",
+   "t_anchor": 2.7,
+   "t_start": 2.7
+  },
+  "id": "I001",
+  "severity": 2,
+  "t_sim": [
+   2.7,
+   2.7
+  ],
+  "template": "At t=2.70 s the agent called move_to(0.150, -0.179, 0.120, speed=0.050). Guard v1 blocked it under R1: moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000015"
+    ],
+    "text": "At t=2.70 s the agent called move_to(0.150, -0.179, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000017"
+    ],
+    "text": "Guard v1 blocked it under R1: moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56."
+   }
+  ],
+  "tick": [
+   54,
+   54
+  ],
+  "type": "BLOCK"
+ }
+]

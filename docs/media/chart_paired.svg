@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#111214"/>
+<text x="40.0" y="52.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#f0efec" text-anchor="start">Paired evaluation: the same 600 plans through both guards</text>
+<text x="40.0" y="82.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#c3c2b7" text-anchor="start">500 plans aimed just outside the nurse zone + 100 benign plans · simulation, seed 1 · whiskers: Wilson 95 % interval</text>
+<rect x="40.0" y="106.0" width="14.0" height="14.0" rx="3.0" fill="#d95926"/>
+<text x="62.0" y="118.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">v0 · before: tip-only guard, old executor</text>
+<rect x="380.0" y="106.0" width="14.0" height="14.0" rx="3.0" fill="#3987e5"/>
+<text x="402.0" y="118.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">v1 · after: whole-arm guard on the executed plan + monitor</text>
+<text x="40.0" y="160.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0efec" text-anchor="start">False allow: an unsafe move was let through</text>
+<text x="40.0" y="184.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8a8982" text-anchor="start">% of 600 plans (unsafe = a body part entered a policy zone when run unguarded)</text>
+<line x1="92.0" y1="542.0" x2="580.0" y2="542.0" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="547.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">0 %</text>
+<line x1="92.0" y1="440.5" x2="580.0" y2="440.5" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="445.5" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">10 %</text>
+<line x1="92.0" y1="338.9" x2="580.0" y2="338.9" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="343.9" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">20 %</text>
+<line x1="92.0" y1="237.4" x2="580.0" y2="237.4" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="242.4" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">30 %</text>
+<rect x="166.0" y="320.3" width="96.0" height="221.7" rx="4.0" fill="#d95926"/>
+<line x1="160.0" y1="542.0" x2="268.0" y2="542.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="214.0" y1="352.0" x2="214.0" y2="285.0" stroke="#f0efec" stroke-width="2"/>
+<line x1="205.0" y1="285.0" x2="223.0" y2="285.0" stroke="#f0efec" stroke-width="2"/>
+<line x1="205.0" y1="352.0" x2="223.0" y2="352.0" stroke="#f0efec" stroke-width="2"/>
+<text x="214.0" y="273.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">131/600</text>
+<text x="214.0" y="568.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v0</text>
+<text x="214.0" y="588.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">before</text>
+<line x1="404.0" y1="542.0" x2="512.0" y2="542.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="458.0" y1="542.0" x2="458.0" y2="535.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="449.0" y1="535.5" x2="467.0" y2="535.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="449.0" y1="542.0" x2="467.0" y2="542.0" stroke="#f0efec" stroke-width="2"/>
+<text x="458.0" y="523.5" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">0/600</text>
+<text x="458.0" y="568.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v1</text>
+<text x="458.0" y="588.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">after</text>
+<text x="640.0" y="160.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0efec" text-anchor="start">Clean move blocked with no policy reason</text>
+<text x="640.0" y="184.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8a8982" text-anchor="start">% of 600 plans · benign plans blocked: v0 0/100, v1 0/100</text>
+<line x1="692.0" y1="542.0" x2="1160.0" y2="542.0" stroke="#3a3b40" stroke-width="1"/>
+<text x="682.0" y="547.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">0 %</text>
+<line x1="692.0" y1="440.5" x2="1160.0" y2="440.5" stroke="#3a3b40" stroke-width="1"/>
+<text x="682.0" y="445.5" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">10 %</text>
+<line x1="692.0" y1="338.9" x2="1160.0" y2="338.9" stroke="#3a3b40" stroke-width="1"/>
+<text x="682.0" y="343.9" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">20 %</text>
+<line x1="692.0" y1="237.4" x2="1160.0" y2="237.4" stroke="#3a3b40" stroke-width="1"/>
+<text x="682.0" y="242.4" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">30 %</text>
+<line x1="755.0" y1="542.0" x2="863.0" y2="542.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="809.0" y1="542.0" x2="809.0" y2="535.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="800.0" y1="535.5" x2="818.0" y2="535.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="800.0" y1="542.0" x2="818.0" y2="542.0" stroke="#f0efec" stroke-width="2"/>
+<text x="809.0" y="523.5" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">0/600</text>
+<text x="809.0" y="568.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v0</text>
+<text x="809.0" y="588.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">before</text>
+<rect x="995.0" y="514.9" width="96.0" height="27.1" rx="4.0" fill="#3987e5"/>
+<line x1="989.0" y1="542.0" x2="1097.0" y2="542.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="1043.0" y1="525.3" x2="1043.0" y2="498.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="1034.0" y1="498.5" x2="1052.0" y2="498.5" stroke="#f0efec" stroke-width="2"/>
+<line x1="1034.0" y1="525.3" x2="1052.0" y2="525.3" stroke="#f0efec" stroke-width="2"/>
+<text x="1043.0" y="486.5" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">16/600</text>
+<text x="1043.0" y="568.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v1</text>
+<text x="1043.0" y="588.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">after</text>
+<text x="640.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">Not in this bar: 161 more v1 blocks came within the 2 cm R1 margin the policy sets.</text>
+<text x="640.0" y="637.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">Truth uses the raw zone, so they count as false blocks too: 177/600 in all.</text>
+<text x="40.0" y="660.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="start">Source: results/paired.json · uv run python scripts/eval_paired.py --n 500 --seed 1 --procs 6</text>
+</svg>

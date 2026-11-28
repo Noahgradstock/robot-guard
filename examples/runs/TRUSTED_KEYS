@@ -1,0 +1,4 @@
+# Ed25519 key fingerprints trusted for the sealed runs in this folder (one per line).
+# blackbox.py verify accepts a seal made with one of these keys even on a machine with another key.
+# The private key is never in the repo; this pin is in git, so changing it shows in history.
+sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237

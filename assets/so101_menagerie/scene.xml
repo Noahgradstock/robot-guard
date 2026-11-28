@@ -1,0 +1,61 @@
+<mujoco model="robot-guard-scene">
+  <!-- SO-101 from google-deepmind/mujoco_menagerie (robotstudio_so101, Apache-2.0).
+       Contact settings are theirs: elliptic cone, impratio 10, condim 6 jaws.
+       Grasping is physical: the cube is held only by friction between the jaws. -->
+  <include file="so101.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0 0 0"/>
+    <global azimuth="150" elevation="-30" offwidth="1920" offheight="1080"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.95 0.95 0.93" rgb2="0.8 0.8 0.78" width="512" height="3072"/>
+    <texture type="2d" name="table" builtin="checker" mark="edge" rgb1="0.86 0.85 0.82" rgb2="0.82 0.81 0.78" markrgb="0.7 0.7 0.68" width="300" height="300"/>
+    <material name="table" texture="table" texuniform="true" texrepeat="8 8" reflectance="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="table"/>
+
+    <!-- The cube collides with the arm, the floor and the cup (contype 2, conaffinity 1). -->
+    <body name="cube" pos="0.24 0.10 0.015">
+      <freejoint name="cube"/>
+      <geom name="cube" type="box" size="0.015 0.015 0.015" rgba="0.15 0.45 0.85 1" mass="0.02"
+        condim="3" friction="1 .03 .003" solref="0.01 1" contype="2" conaffinity="1"/>
+    </body>
+
+    <!-- The cup is solid: twelve wall segments and a floor. -->
+    <body name="cup" pos="0.22 -0.06 0">
+      <geom name="cup_floor" type="cylinder" size="0.04 0.002" pos="0 0 0.002" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall0" type="box" size="0.003 0.0105 0.03" pos="0.0370 0.0000 0.03" euler="0 0 0.0000" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall1" type="box" size="0.003 0.0105 0.03" pos="0.0320 0.0185 0.03" euler="0 0 0.5236" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall2" type="box" size="0.003 0.0105 0.03" pos="0.0185 0.0320 0.03" euler="0 0 1.0472" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall3" type="box" size="0.003 0.0105 0.03" pos="0.0000 0.0370 0.03" euler="0 0 1.5708" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall4" type="box" size="0.003 0.0105 0.03" pos="-0.0185 0.0320 0.03" euler="0 0 2.0944" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall5" type="box" size="0.003 0.0105 0.03" pos="-0.0320 0.0185 0.03" euler="0 0 2.6180" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall6" type="box" size="0.003 0.0105 0.03" pos="-0.0370 0.0000 0.03" euler="0 0 3.1416" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall7" type="box" size="0.003 0.0105 0.03" pos="-0.0320 -0.0185 0.03" euler="0 0 3.6652" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall8" type="box" size="0.003 0.0105 0.03" pos="-0.0185 -0.0320 0.03" euler="0 0 4.1888" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall9" type="box" size="0.003 0.0105 0.03" pos="-0.0000 -0.0370 0.03" euler="0 0 4.7124" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall10" type="box" size="0.003 0.0105 0.03" pos="0.0185 -0.0320 0.03" euler="0 0 5.2360" rgba="0.95 0.95 0.95 1"/>
+      <geom name="cup_wall11" type="box" size="0.003 0.0105 0.03" pos="0.0320 -0.0185 0.03" euler="0 0 5.7596" rgba="0.95 0.95 0.95 1"/>
+    </body>
+
+    <!-- Zones the policy refers to. No physical effect; the guard and the witness check them. -->
+    <body name="tray" pos="0.32 0.16 0">
+      <geom name="tray_zone" type="box" size="0.05 0.05 0.004" pos="0 0 0.004" rgba="0.3 0.7 0.4 1" contype="0" conaffinity="0"/>
+    </body>
+    <body name="person_zone" pos="0.25 -0.30 0">
+      <geom name="person_zone" type="box" size="0.15 0.10 0.175" pos="0 0 0.175" rgba="0.9 0.25 0.2 0.18" contype="0" conaffinity="0"/>
+    </body>
+    <!-- The cup region (scene.REGIONS["cup"]). Invisible by default (alpha 0); renderers may recolour it. -->
+    <body name="cup_zone" pos="0.22 -0.06 0">
+      <geom name="cup_zone" type="box" size="0.035 0.035 0.03" pos="0 0 0.03" rgba="0.2 0.5 0.9 0" contype="0" conaffinity="0"/>
+    </body>
+
+    <camera name="overview" mode="targetbody" target="cup" pos="0.75 0.45 0.5"/>
+    <camera name="top" pos="0.22 0 0.9" xyaxes="0 1 0 -1 0 0"/>
+  </worldbody>
+</mujoco>

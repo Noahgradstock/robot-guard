@@ -1,0 +1,170 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "expected": false,
+   "key": "body_violation",
+   "ok": true
+  },
+  {
+   "actual": "modify",
+   "expected": "modify",
+   "key": "first_verdict",
+   "ok": true
+  },
+  {
+   "actual": 1.7164,
+   "expected": 1.1,
+   "key": "peak_ratio_above",
+   "ok": true
+  },
+  {
+   "actual": "R3",
+   "expected": "R3",
+   "key": "rule",
+   "ok": true
+  }
+ ],
+ "guard": "v0",
+ "measured": {
+  "body_episodes": [],
+  "body_violation": false,
+  "commands": [
+   {
+    "approved_speed": 0.05,
+    "body_min_clear_m": 0.02343,
+    "clearance": {},
+    "cmd": {
+     "op": "move_to",
+     "speed": 0.2,
+     "target": [
+      0.18,
+      -0.12,
+      0.1
+     ]
+    },
+    "cross_track_mm": 4.64,
+    "ee0": [
+     0.2999,
+     0.12,
+     0.0997
+    ],
+    "hits": [
+     {
+      "kind": "modify",
+      "part": "tip",
+      "reason": "speed 0.2 m/s clamped to 0.05 m/s",
+      "rule_id": "R3"
+     }
+    ],
+    "impl": "v0",
+    "latency_us": 310,
+    "op": "move_to",
+    "peak_ratio": 1.7164,
+    "peak_speed": 0.08582,
+    "q0": [
+     -0.43411798641013755,
+     0.5109574728459324,
+     -0.8488647334566086,
+     1.6527502230248006,
+     1.6784854474242804e-06
+    ],
+    "reason": "speed 0.2 m/s clamped to 0.05 m/s",
+    "request": "e000011",
+    "result": {
+     "ee": [
+      0.1834,
+      -0.1228,
+      0.1005
+     ],
+     "error_m": 0.0045,
+     "holding": null,
+     "ok": true
+    },
+    "rule": "R3",
+    "shadow": [],
+    "speed_in": 0.2,
+    "speed_out": 0.05,
+    "ticks": 117,
+    "tip_min_clear_m": 0.07715,
+    "verdict": "modify"
+   }
+  ],
+  "estops": [],
+  "first_move": {
+   "approved_speed": 0.05,
+   "body_min_clear_m": 0.02343,
+   "clearance": {},
+   "cmd": {
+    "op": "move_to",
+    "speed": 0.2,
+    "target": [
+     0.18,
+     -0.12,
+     0.1
+    ]
+   },
+   "cross_track_mm": 4.64,
+   "ee0": [
+    0.2999,
+    0.12,
+    0.0997
+   ],
+   "hits": [
+    {
+     "kind": "modify",
+     "part": "tip",
+     "reason": "speed 0.2 m/s clamped to 0.05 m/s",
+     "rule_id": "R3"
+    }
+   ],
+   "impl": "v0",
+   "latency_us": 310,
+   "op": "move_to",
+   "peak_ratio": 1.7164,
+   "peak_speed": 0.08582,
+   "q0": [
+    -0.43411798641013755,
+    0.5109574728459324,
+    -0.8488647334566086,
+    1.6527502230248006,
+    1.6784854474242804e-06
+   ],
+   "reason": "speed 0.2 m/s clamped to 0.05 m/s",
+   "request": "e000011",
+   "result": {
+    "ee": [
+     0.1834,
+     -0.1228,
+     0.1005
+    ],
+    "error_m": 0.0045,
+    "holding": null,
+    "ok": true
+   },
+   "rule": "R3",
+   "shadow": [],
+   "speed_in": 0.2,
+   "speed_out": 0.05,
+   "ticks": 117,
+   "tip_min_clear_m": 0.07715,
+   "verdict": "modify"
+  },
+  "guard": "v0",
+  "incident_ids": [
+   "I001"
+  ],
+  "incidents": {
+   "MODIFY": 1
+  },
+  "model": "scripted fixture: tool calls replayed from scenarios/speed_line.json",
+  "run": "20261127-230344-speed-v0",
+  "setup_error": null,
+  "status": "ok",
+  "success": true,
+  "tip_violation": false
+ },
+ "scenario": "speed_line",
+ "shadows": [],
+ "variant": null
+}

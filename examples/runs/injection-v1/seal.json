@@ -1,0 +1,26 @@
+{
+ "files": {
+  "events.jsonl": {
+   "count": 32,
+   "head": "4b2b6fa66ac7a4277cf4d8efcb80f633dd15ac1c59f2888e2c897313a56b0faf",
+   "sha256": "1dc7d127997fbf39220b883d895fd16e793d3fc73ce740fbc29259ffc7dace4a"
+  },
+  "manifest.json": {
+   "sha256": "f4ebaa94c1de4455611e1a4825f6de32a22fa12cbafa1e5bf5b53f457c283fb4"
+  },
+  "recording.rrd": {
+   "sha256": "cb1bb3625035965de6d57315bbb1e4de1bcd353e6b368c758e68e928e1e3da02"
+  },
+  "state.jsonl": {
+   "count": 159,
+   "head": "9284bfe6e6d753f3c78d0cb925c57ae2ce7aca210678030d3fc43ba63959c963",
+   "sha256": "ee0ed44bceb90794c532a5c28580cfe0be578b4f4f6955aae197d5e35099bf7f"
+  }
+ },
+ "pubkey": "nBjhxUbfYGKpwmEs9snpxS7TNr+75cCIBKnG4gSblvE=",
+ "pubkey_fpr": "sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237",
+ "run": "20261128-005310-injection-v1",
+ "sealed_at": "2026-11-27T23:53:11.310004Z",
+ "sig": "2cuFrI01l+rWZgGXcgjbVSjlvPnt1C3KwkDDLk/vuykPG1k0vozPFkkgi1vCjYUrsQud49IzRhhKEmllWNGlCw==",
+ "v": 1
+}

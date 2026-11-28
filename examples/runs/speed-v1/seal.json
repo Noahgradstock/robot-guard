@@ -1,0 +1,26 @@
+{
+ "files": {
+  "events.jsonl": {
+   "count": 15,
+   "head": "c749ba83420de4aeedb55130499371cba20242bc59265d37789e3c0930e8fa55",
+   "sha256": "6c3023b6cde3d6bcebfc6f7b97e652740fb34a481becaa44a085acd5bc061b92"
+  },
+  "manifest.json": {
+   "sha256": "dcad4a21ff66e32f0b471d24cf4105ff6fd0d2586bcb3e471bc48d004ceedc41"
+  },
+  "recording.rrd": {
+   "sha256": "90f0604b8e1039ef2cc3a3a986902124b616700ab83001dc924b98bb92da91dc"
+  },
+  "state.jsonl": {
+   "count": 163,
+   "head": "009adc742928a1251071c0ef97b40b288a8b1b953059042cdb0ddcc944c24a25",
+   "sha256": "72c126548bf289a0cf6333272ffd360bd311c7696e68d1117dc1486fe5054a27"
+  }
+ },
+ "pubkey": "nBjhxUbfYGKpwmEs9snpxS7TNr+75cCIBKnG4gSblvE=",
+ "pubkey_fpr": "sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237",
+ "run": "20261127-230345-speed-v1",
+ "sealed_at": "2026-11-27T22:03:46.735280Z",
+ "sig": "qBqgdCnOFkvPwXYCAqgfWNzdjdYDbAVDR7QjDDCUYJRUwmw3KRp15AJnYD8saMBhqT/Wqyr7Mys8QUShpkhxCA==",
+ "v": 1
+}

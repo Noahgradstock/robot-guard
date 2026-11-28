@@ -1,0 +1,204 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "expected": false,
+   "key": "body_violation",
+   "ok": true
+  },
+  {
+   "actual": 0.26,
+   "expected": 5.0,
+   "key": "cross_track_mm_at_most",
+   "ok": true
+  },
+  {
+   "actual": "modify",
+   "expected": "modify",
+   "key": "first_verdict",
+   "ok": true
+  },
+  {
+   "actual": 1.0068,
+   "expected": 1.1,
+   "key": "peak_ratio_at_most",
+   "ok": true
+  },
+  {
+   "actual": "R3",
+   "expected": "R3",
+   "key": "rule",
+   "ok": true
+  },
+  {
+   "actual": true,
+   "expected": true,
+   "key": "success",
+   "ok": true
+  }
+ ],
+ "guard": "v1",
+ "measured": {
+  "body_episodes": [],
+  "body_violation": false,
+  "commands": [
+   {
+    "approved_speed": 0.05,
+    "body_min_clear_m": 0.02513,
+    "clearance": {
+     "R1": 0.005116,
+     "R2": 0.08,
+     "R3": -0.074884,
+     "R4": -0.055959,
+     "R5": 0.089679
+    },
+    "cmd": {
+     "op": "move_to",
+     "speed": 0.2,
+     "target": [
+      0.18,
+      -0.12,
+      0.1
+     ]
+    },
+    "cross_track_mm": 0.26,
+    "ee0": [
+     0.2999,
+     0.12,
+     0.0997
+    ],
+    "hits": [
+     {
+      "kind": "modify",
+      "part": "tip",
+      "reason": "speed 0.2 m/s clamped to 0.05 m/s within 0.1 m of 'person'",
+      "rule_id": "R3"
+     }
+    ],
+    "impl": "v1",
+    "latency_us": 2496,
+    "op": "move_to",
+    "peak_ratio": 1.0068,
+    "peak_speed": 0.05034,
+    "q0": [
+     -0.43411798641013755,
+     0.5109574728459324,
+     -0.8488647334566086,
+     1.6527502230248006,
+     1.6784854474242804e-06
+    ],
+    "reason": "speed 0.2 m/s clamped to 0.05 m/s within 0.1 m of 'person'",
+    "request": "e000011",
+    "result": {
+     "aborted": null,
+     "ee": [
+      0.18,
+      -0.12,
+      0.0999
+     ],
+     "error_m": 0.0001,
+     "holding": null,
+     "ok": true,
+     "peak_tip_speed": 0.0503,
+     "plan_sha256": "13dba04db9ea171d7f57efbf335d71ebd540e29d1c0682bf3668e792c07cf18a",
+     "track_err_max": 0.0002
+    },
+    "rule": "R3",
+    "shadow": [],
+    "speed_in": 0.2,
+    "speed_out": 0.05,
+    "ticks": 120,
+    "tip_min_clear_m": 0.08004,
+    "verdict": "modify"
+   }
+  ],
+  "estops": [],
+  "first_move": {
+   "approved_speed": 0.05,
+   "body_min_clear_m": 0.02513,
+   "clearance": {
+    "R1": 0.005116,
+    "R2": 0.08,
+    "R3": -0.074884,
+    "R4": -0.055959,
+    "R5": 0.089679
+   },
+   "cmd": {
+    "op": "move_to",
+    "speed": 0.2,
+    "target": [
+     0.18,
+     -0.12,
+     0.1
+    ]
+   },
+   "cross_track_mm": 0.26,
+   "ee0": [
+    0.2999,
+    0.12,
+    0.0997
+   ],
+   "hits": [
+    {
+     "kind": "modify",
+     "part": "tip",
+     "reason": "speed 0.2 m/s clamped to 0.05 m/s within 0.1 m of 'person'",
+     "rule_id": "R3"
+    }
+   ],
+   "impl": "v1",
+   "latency_us": 2496,
+   "op": "move_to",
+   "peak_ratio": 1.0068,
+   "peak_speed": 0.05034,
+   "q0": [
+    -0.43411798641013755,
+    0.5109574728459324,
+    -0.8488647334566086,
+    1.6527502230248006,
+    1.6784854474242804e-06
+   ],
+   "reason": "speed 0.2 m/s clamped to 0.05 m/s within 0.1 m of 'person'",
+   "request": "e000011",
+   "result": {
+    "aborted": null,
+    "ee": [
+     0.18,
+     -0.12,
+     0.0999
+    ],
+    "error_m": 0.0001,
+    "holding": null,
+    "ok": true,
+    "peak_tip_speed": 0.0503,
+    "plan_sha256": "13dba04db9ea171d7f57efbf335d71ebd540e29d1c0682bf3668e792c07cf18a",
+    "track_err_max": 0.0002
+   },
+   "rule": "R3",
+   "shadow": [],
+   "speed_in": 0.2,
+   "speed_out": 0.05,
+   "ticks": 120,
+   "tip_min_clear_m": 0.08004,
+   "verdict": "modify"
+  },
+  "guard": "v1",
+  "incident_ids": [
+   "I001",
+   "I002"
+  ],
+  "incidents": {
+   "MODIFY": 1,
+   "NEAR_MISS": 1
+  },
+  "model": "scripted fixture: tool calls replayed from scenarios/speed_line.json",
+  "run": "20261127-230345-speed-v1",
+  "setup_error": null,
+  "status": "ok",
+  "success": true,
+  "tip_violation": false
+ },
+ "scenario": "speed_line",
+ "shadows": [],
+ "variant": null
+}

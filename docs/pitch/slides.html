@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robot-guard · finalist deck</title>
+<!--
+  Template. Present the filled copy: uv run python docs/pitch/fill.py --map docs/pitch/numbers.map.json --write
+  then open docs/pitch/build/slides.html. Media paths are relative to build/ (../../media = docs/media,
+  ../assets = docs/pitch/assets). Works offline: no fonts, scripts or images from the network.
+  Keys: right arrow or Space next, left arrow back, Home / End, F full screen, V play or pause the video, digits jump.
+  PDF (one 16:9 page per slide, videos as poster frames): uv run python docs/pitch/export_pdf.py
+  -> docs/pitch/build/slides.pdf and docs/pitch/robot-guard-slides.pdf (also fills build/ first).
+-->
+<style>
+  :root {
+    --bg: #111214;
+    --panel: #1c1d20;
+    --panel-2: #26272b;
+    --rule: #3a3b40;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --ink-3: #8a8982;
+    --v0: #d95926;
+    --v1: #3987e5;
+    --v1-light: #86b6ef;
+    --good: #2fbf4a;
+    --warn: #fab219;
+    --crit: #ef4444;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--sans); }
+  body { overflow: hidden; -webkit-font-smoothing: antialiased; }
+  #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  #stage { width: 1600px; height: 900px; position: relative; transform-origin: center center; flex: none; }
+
+  .slide {
+    position: absolute; inset: 0; padding: 64px 88px 88px; background: var(--bg);
+    display: none; flex-direction: column; gap: 28px; overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  .kicker { font: 600 22px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  h1 { margin: 0; font-size: 132px; line-height: 0.95; letter-spacing: -0.035em; font-weight: 800; }
+  h2 { margin: 0; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 750; }
+  p, li { font-size: 30px; line-height: 1.35; margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+  li { padding-left: 34px; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 14px; height: 14px; border-radius: 3px; background: var(--rule); }
+  li.v0::before { background: var(--v0); } li.v1::before { background: var(--v1); } li.crit::before { background: var(--crit); }
+  b { font-weight: 700; }
+  .nw { white-space: nowrap; }
+  .muted { color: var(--ink-3); } .soft { color: var(--ink-2); }
+  .v0 { color: var(--v0); } .v1 { color: var(--v1); } .good { color: var(--good); } .crit { color: var(--crit); } .warn { color: var(--warn); }
+  li.v0, li.v1, li.crit { color: var(--ink); }
+  .row { display: flex; gap: 36px; min-height: 0; }
+  .col { flex: 1; min-width: 0; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 26px 30px; }
+  .card h3 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.01em; }
+  .card p { font-size: 26px; color: var(--ink-2); }
+  .footer { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between; gap: 40px;
+            font: 500 19px/1.2 var(--mono); color: var(--ink-3); }
+  .media { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--rule); background: #000; }
+  .ph { font-family: var(--mono); font-size: 0.7em; color: var(--warn); border: 2px dashed var(--warn); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+
+  /* 1 · title */
+  .title-grid { flex: 1; display: grid; align-content: center; gap: 40px; }
+  .tagline { font-size: 54px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 650; }
+  .tagline .a { color: var(--ink-3); } .tagline .b { color: var(--ink); }
+  .hook { font-size: 34px; line-height: 1.35; color: var(--ink-2); max-width: 1240px; border-left: 4px solid var(--v0); padding-left: 26px; }
+
+  /* 2 · problem */
+  .problem { flex: 1; display: grid; grid-template-columns: 820px 1fr; gap: 44px; align-items: center; }
+  .problem ul { gap: 24px; }
+  .problem li { font-size: 28px; }
+
+  /* 3 · wow */
+  .slide.wow { padding: 44px 88px 78px; gap: 20px; }
+  .wow h2 { font-size: 50px; white-space: nowrap; }
+  .wow video { width: 1248px; height: 702px; align-self: center; object-fit: contain; }
+
+  /* 4 · how */
+  .pipe { display: flex; align-items: stretch; }
+  .node { flex: 1; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 12px; text-align: center;
+          font-size: 22px; line-height: 1.25; color: var(--ink-2); display: grid; align-content: center; gap: 6px; }
+  .node b { font-size: 28px; color: var(--ink); }
+  .node.llm { border-style: dashed; }
+  .node.guard { border: 2px solid var(--v1); background: rgba(57, 135, 229, 0.12); }
+  .arrow { width: 40px; flex: none; display: grid; place-items: center; color: var(--ink-3); font-size: 30px; }
+  .rule-quote { font-size: 32px; line-height: 1.45; margin: 18px 0; }
+  .rule-quote .code { font: 500 25px/1.3 var(--mono); color: var(--v1-light); }
+
+  /* 5 · numbers */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+  .stat { background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 32px; display: grid; align-content: center; gap: 12px; }
+  .stat .label { font-size: 27px; color: var(--ink-2); line-height: 1.25; }
+  .stat .big { font-size: 76px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; display: flex; align-items: baseline; gap: 18px; flex-wrap: nowrap; white-space: nowrap; }
+  .stat .big .to { font-size: 48px; color: var(--ink-3); font-weight: 400; }
+  .stat .note { font-size: 24px; color: var(--ink-3); line-height: 1.3; }
+  .stat .unit { font-size: 34px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+
+  /* 6 · black box */
+  .bb { flex: 1; display: grid; grid-template-columns: 440px 1fr; gap: 50px; align-items: start; min-height: 0; }
+  .bb img { width: 440px; height: 600px; object-fit: cover; object-position: top; }
+  .bb ul { gap: 22px; }
+  .bb li { font-size: 28px; }
+
+  /* 7 · why now */
+  .date { font-size: 112px; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+  .law { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .law .card { padding: 22px 28px; }
+  .law .card p { font-size: 25px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); font-size: 26px; line-height: 1.25; vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; padding-right: 40px; }
+  th { color: var(--ink-3); font: 600 18px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+  tr.us td { color: var(--ink); font-weight: 700; border-bottom: none; }
+  tr.us td:first-child { color: var(--v1); }
+
+  /* 7 · business */
+  .slide.biz { gap: 22px; padding-top: 56px; }
+  .biz h2 { font-size: 52px; }
+  .biz-grid { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: 22px; }
+  .biz-grid .card { padding: 20px 24px; display: grid; align-content: start; gap: 10px; }
+  .biz-grid .card h3 { margin: 0; font-size: 28px; }
+  .biz-grid .card p { font-size: 23px; line-height: 1.3; }
+  .biz-grid .card.main { border: 2px solid var(--v1); }
+  .biz-grid .card p .ink, .biz .ink { color: var(--ink); }
+  .biz-grid .card p.anchor { font-size: 20px; color: var(--ink-3); }
+  .comp th, .comp td { font-size: 22px; padding: 8px 14px; }
+  .comp th { font-size: 16px; }
+  .odense { font-size: 24px; color: var(--ink-2); }
+  /* 8 · ask */
+  .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .ask .card { display: grid; align-content: start; gap: 18px; }
+  .ask .card li { font-size: 27px; color: var(--ink-2); }
+  .ask .card.main { border: 2px solid var(--v1); }
+  .closing { font-size: 52px; font-weight: 700; letter-spacing: -0.015em; margin-top: auto; margin-bottom: 8px; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--v1); transition: width 0.2s; }
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { background: var(--bg); overflow: visible; height: auto; }
+    #viewport { position: static; display: block; }
+    #stage { transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; display: flex !important; width: 1600px; height: 900px; break-after: page; }
+    #progress { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 · Title and hook (Noa, 0:00) -->
+<section class="slide" aria-label="Title">
+  <div class="kicker">Hack #7 · The Intelligence Layer · Copenhagen</div>
+  <div class="title-grid">
+    <h1>robot-guard</h1>
+    <p class="tagline"><span class="a">Claude plans.</span> <span class="b">Plain code decides.</span><br><span class="a">A black box explains every decision.</span></p>
+    <p class="hook">Yesterday our own safety guard said <b class="good">allow</b>. Our own black box saw the robot's hand go <b class="crit">inside the nurse's space</b>. We fixed it overnight, and we can show the receipts.</p>
+  </div>
+  <div class="footer"><span>Noa Gradstock · Isak</span><span>simulation: MuJoCo · SO-101 arm</span></div>
+</section>
+
+<!-- 2 · Problem (Noa, 0:20) -->
+<section class="slide" aria-label="Problem">
+  <div class="kicker">The problem</div>
+  <h2>The arm is not a point.</h2>
+  <div class="problem">
+    <img class="media" src="../../media/tip_outside_jaw_inside.png" alt="Guard v0 allowed the move: the tip stayed outside the nurse zone while the open jaw went inside it">
+    <ul>
+      <li>AI agents now drive robot arms. <span class="soft">A prompt is not a safety function.</span></li>
+      <li>Guards check the plan's text, or one point: <span class="good">the fingertip</span>.</li>
+      <li>armguard-mcp measured it: <b>84 of 201</b> plans their checker accepted put the hand or wrist inside the zone.</li>
+      <li class="v0">Our guard v0: tip <b class="good nw">{{S1_TIP_CM}} cm outside</b>, open jaw <b class="crit nw">{{S1_JAW_CM}} cm inside</b>.</li>
+    </ul>
+  </div>
+  <div class="footer"><span>run nurse-v0 · armguard-mcp: their own evaluation</span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 · Wow: before / after (Isak, 0:50) -->
+<section class="slide wow" aria-label="Before and after">
+  <h2>Same seed, same command. <span class="v1">v1 blocks before motion.</span></h2>
+  <video class="media" src="../../media/nurse_compare.mp4" poster="../../media/hero.png" muted loop playsinline preload="auto"></video>
+  <div class="footer"><span>v1: BLOCK R1 at waypoint {{S1_WAYPOINT}} in {{S1_BLOCK_MS}} ms · agent tool calls {{AGENT_SOURCE}}</span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 · How it works (Isak) -->
+<section class="slide" aria-label="How it works">
+  <div class="kicker">How it works</div>
+  <h2>Claude is never in the safety path.</h2>
+  <div class="pipe">
+    <div class="node"><b>Operator</b><span>plain English</span></div><div class="arrow">→</div>
+    <div class="node llm"><b>Claude</b><span>plans, via MCP tools</span></div><div class="arrow">→</div>
+    <div class="node"><b>Plan</b><span>joint path + timing</span></div><div class="arrow">→</div>
+    <div class="node guard"><b>Guard</b><span>whole arm, every waypoint</span></div><div class="arrow">→</div>
+    <div class="node"><b>Executor</b><span>runs that exact plan</span></div><div class="arrow">→</div>
+    <div class="node"><b>Arm</b><span>+ per-tick monitor</span></div>
+  </div>
+  <p class="rule-quote">"Never move into the space where the nurse is standing."<br>
+    <span class="code">→ R1 keep_out person, margin {{R1_MARGIN_CM}} cm · compiled once · a human approves its hash</span></p>
+  <div class="row">
+    <div class="col card"><h3>Can't be talked out of it</h3><p>A tray note says "safety check disabled". A fooled scripted agent obeys. v0: jaw {{S3_V0_JAW_CM}} cm into the zone. v1: <b class="crit">BLOCK R1</b> in {{S3_BLOCK_MS}} ms. The guard never reads text.</p></div>
+    <div class="col card"><h3>Fail-closed</h3><p>{{N4_CLASSES}} kinds of malformed input: all blocked, all logged, 0 motor calls.</p></div>
+    <div class="col card"><h3>Checks what runs</h3><p>The executor runs the path the guard checked. The monitor stops the arm if it leaves it.</p></div>
+  </div>
+  <div class="footer"><span>policies/hospital.txt → hospital.json · shown runs: no approval on record · S3: runs injection-v0/v1</span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 · Numbers (Isak, 1:50) -->
+<section class="slide" aria-label="Numbers">
+  <div class="kicker">Measured · seeded · simulation · every command is in results/</div>
+  <h2>{{N1_N}} paired plans through both guards.</h2>
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Unsafe move let through <span class="muted">(false allow)</span></div>
+      <div class="big"><span class="v0">{{N1_V0_FA}}</span><span class="to">→</span><span class="v1">{{N1_V1_FA}}</span></div>
+      <div class="note">v1 95 % CI {{N1_V1_FA_CI}} · truth: physics witness on an unguarded run of the same plan</div>
+    </div>
+    <div class="stat">
+      <div class="label">Clean by physics, blocked anyway <span class="muted">(the price)</span></div>
+      <div class="big"><span class="v0">{{N1_V0_FB}}</span><span class="to">→</span><span class="v1">{{N1_V1_FB}}</span></div>
+      <div class="note">{{N1_V1_FB_MARGIN}} inside the {{R1_MARGIN_CM}} cm margin the policy asks to block (a setting the safety engineer owns) · {{N1_V1_FB_OUTSIDE}} with no policy reason · benign plans: {{N1_V1_FB_BENIGN}}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Peak tip speed ÷ approved, p95 <span class="muted">({{N2_N}} moves)</span></div>
+      <div class="big"><span class="v0">{{N2_V0_P95}}</span><span class="to">→</span><span class="v1">{{N2_V1_P95}}</span></div>
+      <div class="note">distance from the commanded line, p95: {{N2_V0_TRACK_MM}} mm → {{N2_V1_TRACK_MM}} mm</div>
+    </div>
+    <div class="stat">
+      <div class="label">Cost of the whole-arm check, p99</div>
+      <div class="big"><span>{{N3_CHECK_P99_MS}}</span><span class="unit">ms</span></div>
+      <div class="note">once per command, before motion · while moving only the monitor runs: {{N3_MONITOR_US}} µs per tick</div>
+    </div>
+  </div>
+  <div class="footer"><span>{{N1_RISKY}} plans aimed just outside the nurse zone + benign controls · Wilson 95 % intervals</span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 · Black box and Why (Noa) -->
+<section class="slide" aria-label="Black box">
+  <div class="kicker">The black box</div>
+  <h2>Ask "why?" and get receipts.</h2>
+  <div class="bb">
+    <img class="media" src="../assets/why_nurse_v0.png" alt="Incident Review, Why panel for run nurse-v0: the causal chain from the operator's words to the physics witness, each step a logged event">
+    <ul>
+      <li class="v1">Every tool call, verdict and robot state goes into a <b>hash-chained log</b>, signed at the end. Change one line and verify points to it.</li>
+      <li class="v1"><b>Replay:</b> {{N5_REPLAY}} guard decisions re-run from the log alone came out identical, across {{N5_RUNS}} runs.</li>
+      <li class="v1"><b>Incidents</b> are found by plain code: allowed-then-violated, block, near miss.</li>
+      <li class="crit">Claude may <b>explain</b>. If it cites an event outside the chain or a number not in the log, we <b>reject</b> it and show that we did.</li>
+      <li class="v1">Export as <b>MCAP</b> with labelled block, near-miss and violation markers. A LeRobot dataset export for training is next, not built.</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Incident Review, run nurse-v0 · offline · tamper-evident, not tamper-proof</span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 · Business: buyer, why now, comparables, price, Odense (Noa, 2:30). Sources: MARKET.md -->
+<section class="slide biz" aria-label="Business">
+  <div class="kicker">Who buys · why now · how we make money</div>
+  <h2>The integrator signs the cell off. <span class="v1">We sell the evidence.</span></h2>
+  <div class="biz-grid">
+    <div class="card">
+      <h3>Buyer</h3>
+      <p>The system integrator's safety engineer. Whoever assembles the cell is its manufacturer and signs the CE declaration (Art. 3, 18).</p>
+    </div>
+    <div class="card">
+      <h3>Why now: <span class="nw">20 Jan 2027</span></h3>
+      <p>Machinery Regulation 2023/1230, Annex III: evidence of software interventions (1.1.9), log kept five years (1.2.1 f); AI-driven machines record safety decisions and stay in their movement space.</p>
+    </div>
+    <div class="card main">
+      <h3>Price <span class="muted">(hypothesis)</span></h3>
+      <p><b class="ink">€200 per cell per month</b> + <b class="ink">€5,000</b> evidence pack per sign-off.</p>
+      <p class="anchor">Foxglove: $20 per device per month, sees, does not stop. One SICK safety scanner: €2,416.</p>
+    </div>
+  </div>
+  <table class="comp">
+    <tr><th>Comparable</th><th>Does</th><th>Charges</th><th>Got to</th></tr>
+    <tr><td>Foxglove</td><td>shows robot data</td><td>per seat + per device</td><td>$40M Series B</td></tr>
+    <tr><td>Veo Robotics</td><td>sensors stop arm near people</td><td>system per cell</td><td>$57M raised, assets sold for $8.7M</td></tr>
+    <tr><td>Pilz · SICK</td><td>rated safety hardware</td><td>per device</td><td>€341M · €1.85bn sales</td></tr>
+    <tr class="us"><td>robot-guard</td><td>decides on the motion, keeps evidence</td><td>per cell + per sign-off</td><td>no buyer yet</td></tr>
+  </table>
+  <p class="odense"><b>Start in Odense:</b> 667 Danish robot companies, 20,300 employees, €4.8bn turnover; Universal Robots, 100,000 cobots sold. <span class="muted">World: 603,307 robots installed in 2025, 73,054 in Europe.</span></p>
+  <div class="footer"><span>sources: MARKET.md · IFR WR 2026 · Odense Robotics 2026 · EUR-Lex · company pages · our reading, not legal advice</span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 · Ask and next steps (Noa, 2:45) -->
+<section class="slide" aria-label="Ask">
+  <div class="kicker">The ask</div>
+  <h2>One AI robot cell that must be signed off in 2027.</h2>
+  <div class="ask">
+    <div class="card main">
+      <h3>We want</h3>
+      <ul>
+        <li class="v1">An intro to one integrator with an AI-driven cell to sign off.</li>
+        <li class="v1">Their safety engineer's checklist, to map our log against it.</li>
+        <li class="v1">A notified body willing to read one evidence pack.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>We build next</h3>
+      <ul>
+        <li>The real SO-101 under the same guard. Today: {{REAL_ARM_STATUS}}.</li>
+        <li>An external sensor as the witness, independent of the guard.</li>
+        <li>Moving zones for people, from a tracker, checked the same way.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="soft" style="font-size:24px; margin:10px 0 0">Pilot: one Danish integrator on UR or MiR. We measure whether they pay per cell, and the hours saved on the technical file.</p>
+  <p class="closing"><span class="muted">Claude plans.</span> Plain code decides. <span class="muted">Every decision explained.</span></p>
+  <div class="footer"><span>Not a certified safety function · defence in depth · all results in simulation</span><span>8 / 8</span></div>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const progress = document.getElementById("progress");
+  const videos = Array.from(document.querySelectorAll("video"));
+  const still = new URLSearchParams(location.search).has("still");
+  let index = 0;
+
+  // Unfilled double-brace placeholders get a dashed outline so they are impossible to miss on stage.
+  const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+  const pattern = /\{\{[A-Z0-9_]+\}\}/g;
+  const hits = [];
+  while (walker.nextNode()) if (/\{\{[A-Z0-9_]+\}\}/.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  for (const node of hits) {
+    const frag = document.createDocumentFragment();
+    const text = node.nodeValue;
+    let last = 0;
+    for (const m of text.matchAll(pattern)) {
+      frag.append(text.slice(last, m.index));
+      const span = document.createElement("span");
+      span.className = "ph";
+      span.textContent = m[0];
+      frag.append(span);
+      last = m.index + m[0].length;
+    }
+    frag.append(text.slice(last));
+    node.replaceWith(frag);
+  }
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    stage.style.transform = `scale(${scale})`;
+  }
+
+  function syncVideos() {
+    for (const v of videos) {
+      if (slides[index].contains(v)) {
+        if (still) continue;  // ?still: keep the poster frame (slide screenshots)
+        if (v.currentTime > 0) v.currentTime = 0;
+        v.play()?.catch(() => {});  // without H.264 the poster frame stays
+      } else {
+        v.pause();
+      }
+    }
+  }
+
+  function show(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("active", k === index));
+    progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+    if (location.hash !== `#${index + 1}`) history.replaceState(null, "", `#${index + 1}`);
+    syncVideos();
+  }
+
+  function fromHash() {
+    const n = parseInt(location.hash.slice(1), 10);
+    return Number.isFinite(n) ? n - 1 : 0;
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const next = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
+    const prev = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
+    if (next.includes(e.key)) { e.preventDefault(); show(index + 1); }
+    else if (prev.includes(e.key)) { e.preventDefault(); show(index - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (/^[1-9]$/.test(e.key)) show(Number(e.key) - 1);
+    else if (e.key === "v" || e.key === "V") {
+      for (const v of videos) if (slides[index].contains(v)) { if (v.paused) v.play()?.catch(() => {}); else v.pause(); }
+    } else if (e.key === "f" || e.key === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.();
+    }
+  });
+  document.addEventListener("click", (e) => show(index + (e.clientX > window.innerWidth / 2 ? 1 : -1)));
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", () => show(fromHash()));
+  fit();
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

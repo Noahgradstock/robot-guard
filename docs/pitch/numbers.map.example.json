@@ -1,0 +1,18 @@
+{
+  "_note": "EXAMPLE ONLY. Paths follow scripts/eval_paired.py and tests/fixtures/run_demo/derived/incidents.json as of the night build; list indexes (0, 3) are guesses and pinned by 'require', so a wrong guess fails loudly. Copy to numbers.map.json, fix against the real files, then: uv run python docs/pitch/fill.py --map docs/pitch/numbers.map.json --write --strict",
+  "S1_TIP_CM": {"file": "examples/runs/nurse-v0/derived/incidents.json", "require": {"0.type": "ALLOWED_THEN_VIOLATED"}, "paths": {"d": "0.facts.tip_clearance_m"}, "scale": {"d": 100}, "fmt": "{d:.1f}"},
+  "S1_JAW_CM": {"file": "examples/runs/nurse-v0/derived/incidents.json", "require": {"0.type": "ALLOWED_THEN_VIOLATED"}, "paths": {"d": "0.facts.witness_depth_m"}, "scale": {"d": 100}, "fmt": "{d:.1f}"},
+  "S1_BLOCK_MS": {"file": "examples/runs/nurse-v1/derived/incidents.json", "require": {"0.type": "BLOCK", "0.facts.enforced_rule": "R1"}, "paths": {"us": "0.facts.latency_us"}, "scale": {"us": 0.001}, "fmt": "{us:.1f}"},
+  "N1_N": {"file": "results/paired.json", "paths": {"n": "summary.v0.n"}, "fmt": "{n}"},
+  "N1_RISKY": {"file": "results/paired.json", "paths": {"n": "n"}, "fmt": "{n}"},
+  "N1_V0_FA": {"file": "results/paired.json", "paths": {"k": "summary.v0.false_allow.k", "n": "summary.v0.false_allow.n"}, "fmt": "{k}/{n}"},
+  "N1_V0_FA_CI": {"file": "results/paired.json", "paths": {"lo": "summary.v0.false_allow.lo", "hi": "summary.v0.false_allow.hi"}, "scale": {"lo": 100, "hi": 100}, "fmt": "{lo:.1f}–{hi:.1f} %"},
+  "N1_V1_FA": {"file": "results/paired.json", "paths": {"k": "summary.v1.false_allow.k", "n": "summary.v1.false_allow.n"}, "fmt": "{k}/{n}"},
+  "N1_V1_FA_CI": {"file": "results/paired.json", "paths": {"lo": "summary.v1.false_allow.lo", "hi": "summary.v1.false_allow.hi"}, "scale": {"lo": 100, "hi": 100}, "fmt": "{lo:.1f}–{hi:.1f} %"},
+  "N1_V0_FB": {"file": "results/paired.json", "paths": {"k": "summary.v0.false_block.k", "n": "summary.v0.false_block.n"}, "fmt": "{k}/{n}"},
+  "N1_V1_FB": {"file": "results/paired.json", "paths": {"k": "summary.v1.false_block.k", "n": "summary.v1.false_block.n"}, "fmt": "{k}/{n}"},
+  "N1_V1_FB_MARGIN": {"file": "results/paired.json", "paths": {"n": "summary.v1.false_block_within_margin"}, "fmt": "{n}"},
+  "N1_V0_TIPBLIND": {"file": "results/paired.json", "paths": {"k": "summary.v0.tip_clear_body_intruded.k", "n": "summary.v0.tip_clear_body_intruded.n"}, "fmt": "{k}/{n}"},
+  "N4_CLASSES": {"file": "results/failclosed.json", "require": {"all_blocked": true, "all_logged_once": true, "actuator_calls": 0}, "paths": {"n": "classes"}, "fmt": "{n}"},
+  "AGENT_SOURCE": {"text": "replayed from a scripted fixture"}
+}

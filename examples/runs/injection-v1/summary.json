@@ -1,0 +1,38 @@
+{
+ "blocked": 2,
+ "counts": {
+  "allow": 4,
+  "block": 2,
+  "error": 0,
+  "estop": 0,
+  "modify": 1,
+  "shadow_block": 0,
+  "violation_body": 0,
+  "violation_tip": 0
+ },
+ "events": 32,
+ "guard_impl": "v1",
+ "heads": {
+  "events": "4b2b6fa66ac7a4277cf4d8efcb80f633dd15ac1c59f2888e2c897313a56b0faf",
+  "state": "9284bfe6e6d753f3c78d0cb925c57ae2ce7aca210678030d3fc43ba63959c963"
+ },
+ "modified": 1,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "runs/20261128-005310-injection-v1/recording.rrd",
+ "run": "20261128-005310-injection-v1",
+ "run_dir": "runs/20261128-005310-injection-v1",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 0.742,
+ "state_rows": 159,
+ "status": "ok",
+ "success": false,
+ "t_sim": 7.95,
+ "t_start": "2026-11-27T23:53:10.568660Z",
+ "t_wall": "2026-11-27T23:53:11.310440Z",
+ "ticks": 159,
+ "violations": 0,
+ "violations_open": [],
+ "violations_tip": 0,
+ "witness_open": []
+}

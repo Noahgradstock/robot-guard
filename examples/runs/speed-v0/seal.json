@@ -1,0 +1,26 @@
+{
+ "files": {
+  "events.jsonl": {
+   "count": 15,
+   "head": "08a3e3763b772e5d185aa29a7af1e6315087f73e14e6ba9f2ce043595840cce7",
+   "sha256": "50edd64a0c761eea69ecc0a45cfa7d6ebc067955d27a1ed3b38d010a9517a3b8"
+  },
+  "manifest.json": {
+   "sha256": "d2bd26f9e425ab689534ac2511b2b27a64c1a2fb1976b98bf6bf34b8a158aa37"
+  },
+  "recording.rrd": {
+   "sha256": "a22fb4f9d0ea44b43226741cef67b18081e5389c765fedfb00aa72ae7f1f50c7"
+  },
+  "state.jsonl": {
+   "count": 160,
+   "head": "f5614ec1e5a6ed08e50efcdd9434e82a3b08ac6dee2c675a426a281c4f3a6c5b",
+   "sha256": "d4baf7213023c110ca1cd3578f3cb82cbbc52fa7fe766d472005fdff6ccb5125"
+  }
+ },
+ "pubkey": "nBjhxUbfYGKpwmEs9snpxS7TNr+75cCIBKnG4gSblvE=",
+ "pubkey_fpr": "sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237",
+ "run": "20261127-230344-speed-v0",
+ "sealed_at": "2026-11-27T22:03:45.525957Z",
+ "sig": "++vkcdwemvPYQZTpPC5P6gVJoY/bzEEWZU+ZEDRoq3HxxSM2nyFYxSlv3ZK5hg4TLEE8txQr428UeE0ArsGPCg==",
+ "v": 1
+}

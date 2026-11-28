@@ -1,0 +1,38 @@
+{
+ "blocked": 0,
+ "counts": {
+  "allow": 1,
+  "block": 0,
+  "error": 0,
+  "estop": 0,
+  "modify": 1,
+  "shadow_block": 0,
+  "violation_body": 0,
+  "violation_tip": 0
+ },
+ "events": 15,
+ "guard_impl": "v1",
+ "heads": {
+  "events": "c749ba83420de4aeedb55130499371cba20242bc59265d37789e3c0930e8fa55",
+  "state": "009adc742928a1251071c0ef97b40b288a8b1b953059042cdb0ddcc944c24a25"
+ },
+ "modified": 1,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "runs/20261127-230345-speed-v1/recording.rrd",
+ "run": "20261127-230345-speed-v1",
+ "run_dir": "runs/20261127-230345-speed-v1",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 0.822,
+ "state_rows": 163,
+ "status": "ok",
+ "success": true,
+ "t_sim": 8.15,
+ "t_start": "2026-11-27T22:03:45.913452Z",
+ "t_wall": "2026-11-27T22:03:46.735898Z",
+ "ticks": 163,
+ "violations": 0,
+ "violations_open": [],
+ "violations_tip": 0,
+ "witness_open": []
+}

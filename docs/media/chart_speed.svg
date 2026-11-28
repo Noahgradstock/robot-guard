@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#111214"/>
+<text x="40.0" y="52.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#f0efec" text-anchor="start">Approved vs executed: the speed the guard approved, and what the arm did</text>
+<text x="40.0" y="82.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#c3c2b7" text-anchor="start">200 moves commanded at 20 cm/s (v1 blocked 2, executed 198) · simulation, seed 2</text>
+<rect x="40.0" y="106.0" width="14.0" height="14.0" rx="3.0" fill="#d95926"/>
+<text x="62.0" y="118.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">v0 · before: tip-only guard, old executor</text>
+<rect x="380.0" y="106.0" width="14.0" height="14.0" rx="3.0" fill="#3987e5"/>
+<text x="402.0" y="118.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c3c2b7" text-anchor="start">v1 · after: whole-arm guard on the executed plan + monitor</text>
+<text x="40.0" y="160.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0efec" text-anchor="start">Peak tip speed ÷ approved, p95</text>
+<text x="40.0" y="184.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8a8982" text-anchor="start">ratio; dashed line = the approved speed</text>
+<line x1="92.0" y1="572.0" x2="400.0" y2="572.0" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="577.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">0×</text>
+<line x1="92.0" y1="487.3" x2="400.0" y2="487.3" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="492.3" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">1×</text>
+<line x1="92.0" y1="402.6" x2="400.0" y2="402.6" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="407.6" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">2×</text>
+<line x1="92.0" y1="317.9" x2="400.0" y2="317.9" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="322.9" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">3×</text>
+<line x1="92.0" y1="233.2" x2="400.0" y2="233.2" stroke="#3a3b40" stroke-width="1"/>
+<text x="82.0" y="238.2" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">4×</text>
+<rect x="133.6" y="330.9" width="70.8" height="241.1" rx="4.0" fill="#d95926"/>
+<line x1="127.6" y1="572.0" x2="210.4" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<text x="169.0" y="318.9" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">2.847×</text>
+<text x="169.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v0</text>
+<text x="169.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">before</text>
+<rect x="287.6" y="487.2" width="70.8" height="84.8" rx="4.0" fill="#3987e5"/>
+<line x1="281.6" y1="572.0" x2="364.4" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<text x="323.0" y="475.2" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">1.001×</text>
+<text x="323.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v1</text>
+<text x="323.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">after</text>
+<line x1="92.0" y1="487.3" x2="400.0" y2="487.3" stroke="#c3c2b7" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="430.0" y="160.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0efec" text-anchor="start">Moves over 1.1× the approved speed</text>
+<text x="430.0" y="184.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8a8982" text-anchor="start">% of moves · whiskers: Wilson 95 % interval</text>
+<line x1="482.0" y1="572.0" x2="790.0" y2="572.0" stroke="#3a3b40" stroke-width="1"/>
+<text x="472.0" y="577.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">0 %</text>
+<line x1="482.0" y1="491.6" x2="790.0" y2="491.6" stroke="#3a3b40" stroke-width="1"/>
+<text x="472.0" y="496.6" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">25 %</text>
+<line x1="482.0" y1="411.3" x2="790.0" y2="411.3" stroke="#3a3b40" stroke-width="1"/>
+<text x="472.0" y="416.3" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">50 %</text>
+<line x1="482.0" y1="330.9" x2="790.0" y2="330.9" stroke="#3a3b40" stroke-width="1"/>
+<text x="472.0" y="335.9" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">75 %</text>
+<line x1="482.0" y1="250.6" x2="790.0" y2="250.6" stroke="#3a3b40" stroke-width="1"/>
+<text x="472.0" y="255.6" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">100 %</text>
+<rect x="523.6" y="250.6" width="70.8" height="321.4" rx="4.0" fill="#d95926"/>
+<line x1="517.6" y1="572.0" x2="600.4" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="559.0" y1="256.6" x2="559.0" y2="250.6" stroke="#f0efec" stroke-width="2"/>
+<line x1="550.0" y1="250.6" x2="568.0" y2="250.6" stroke="#f0efec" stroke-width="2"/>
+<line x1="550.0" y1="256.6" x2="568.0" y2="256.6" stroke="#f0efec" stroke-width="2"/>
+<text x="559.0" y="238.6" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">200/200</text>
+<text x="559.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v0</text>
+<text x="559.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">before</text>
+<line x1="671.6" y1="572.0" x2="754.4" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<line x1="713.0" y1="572.0" x2="713.0" y2="565.9" stroke="#f0efec" stroke-width="2"/>
+<line x1="704.0" y1="565.9" x2="722.0" y2="565.9" stroke="#f0efec" stroke-width="2"/>
+<line x1="704.0" y1="572.0" x2="722.0" y2="572.0" stroke="#f0efec" stroke-width="2"/>
+<text x="713.0" y="553.9" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">0/198</text>
+<text x="713.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v1</text>
+<text x="713.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">after</text>
+<text x="820.0" y="160.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0efec" text-anchor="start">Cross-track error, p95</text>
+<text x="820.0" y="184.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8a8982" text-anchor="start">mm from the commanded straight line</text>
+<line x1="872.0" y1="572.0" x2="1160.0" y2="572.0" stroke="#3a3b40" stroke-width="1"/>
+<text x="862.0" y="577.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">0</text>
+<line x1="872.0" y1="487.3" x2="1160.0" y2="487.3" stroke="#3a3b40" stroke-width="1"/>
+<text x="862.0" y="492.3" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">10</text>
+<line x1="872.0" y1="402.6" x2="1160.0" y2="402.6" stroke="#3a3b40" stroke-width="1"/>
+<text x="862.0" y="407.6" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">20</text>
+<line x1="872.0" y1="317.9" x2="1160.0" y2="317.9" stroke="#3a3b40" stroke-width="1"/>
+<text x="862.0" y="322.9" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">30</text>
+<line x1="872.0" y1="233.2" x2="1160.0" y2="233.2" stroke="#3a3b40" stroke-width="1"/>
+<text x="862.0" y="238.2" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="end">40</text>
+<rect x="910.9" y="280.1" width="66.2" height="291.9" rx="4.0" fill="#d95926"/>
+<line x1="904.9" y1="572.0" x2="983.1" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<text x="944.0" y="268.1" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">34.5 mm</text>
+<text x="944.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v0</text>
+<text x="944.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">before</text>
+<rect x="1054.9" y="568.9" width="66.2" height="3.1" rx="4.0" fill="#3987e5"/>
+<line x1="1048.9" y1="572.0" x2="1127.1" y2="572.0" stroke="#c3c2b7" stroke-width="2"/>
+<text x="1088.0" y="556.9" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0efec" text-anchor="middle">0.4 mm</text>
+<text x="1088.0" y="598.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f0efec" text-anchor="middle">v1</text>
+<text x="1088.0" y="618.0" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8a8982" text-anchor="middle">after</text>
+<text x="40.0" y="660.0" font-family="'SF Mono', Menlo, monospace" font-size="13" font-weight="400" fill="#8a8982" text-anchor="start">Source: results/speed.json · uv run python scripts/eval_speed.py --n 200 --seed 2</text>
+</svg>

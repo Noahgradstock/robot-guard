@@ -1,0 +1,293 @@
+[
+ {
+  "anchor": "e000007",
+  "chain": [
+   "e000006",
+   "e000007",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.002,
+   "cmd": "move_to(0.240, 0.100, 0.012, speed=0.050)",
+   "enforced_decision": "e000007",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000006",
+   "t_anchor": 1.75,
+   "t_start": 1.75
+  },
+  "id": "I001",
+  "severity": 2,
+  "t_sim": [
+   1.75,
+   1.75
+  ],
+  "template": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000006"
+    ],
+    "text": "At t=1.75 s the script sent move_to(0.240, 0.100, 0.012, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000007"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   35,
+   35
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000010",
+  "chain": [
+   "e000009",
+   "e000010",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.0019,
+   "cmd": "close_gripper()",
+   "enforced_decision": "e000010",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000009",
+   "t_anchor": 3.75,
+   "t_start": 3.75
+  },
+  "id": "I002",
+  "severity": 2,
+  "t_sim": [
+   3.75,
+   3.75
+  ],
+  "template": "At t=3.75 s the script sent close_gripper(). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000009"
+    ],
+    "text": "At t=3.75 s the script sent close_gripper()."
+   },
+   {
+    "cites": [
+     "e000010"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   75,
+   75
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000013",
+  "chain": [
+   "e000012",
+   "e000013",
+   "e000017"
+  ],
+  "facts": {
+   "clearance_m": 0.001711,
+   "cmd": "move_to(0.240, 0.100, 0.120, speed=0.100)",
+   "enforced_decision": "e000013",
+   "enforced_impl": "v1",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R5",
+   "request": "e000012",
+   "t_anchor": 4.15,
+   "t_start": 4.15
+  },
+  "id": "I003",
+  "severity": 2,
+  "t_sim": [
+   4.15,
+   4.15
+  ],
+  "template": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100). Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000012"
+    ],
+    "text": "At t=4.15 s the script sent move_to(0.240, 0.100, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000013"
+    ],
+    "text": "Guard v1 let it run (allow) with 0.2 cm clearance to R5: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   83,
+   83
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000021",
+  "chain": [
+   "e000015",
+   "e000017",
+   "e000019",
+   "e000020",
+   "e000021"
+  ],
+  "facts": {
+   "cmd": "move_to(0.200, -0.179, 0.120, speed=0.250)",
+   "depth_m": 0.024987,
+   "enforced_decision": "e000021",
+   "enforced_impl": "v1",
+   "enforced_rule": "R1",
+   "enforced_verdict": "block",
+   "latency_us": 3161,
+   "part": "cube",
+   "reason": "cube enters 'person' by 0.005 m at waypoint 57/58",
+   "request": "e000020",
+   "t_anchor": 5.95,
+   "t_start": 5.95
+  },
+  "id": "I004",
+  "severity": 2,
+  "t_sim": [
+   5.95,
+   5.95
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250). Guard v1 blocked it under R1: cube enters 'person' by 0.005 m at waypoint 57/58.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000019"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000021"
+    ],
+    "text": "Guard v1 blocked it under R1: cube enters 'person' by 0.005 m at waypoint 57/58."
+   }
+  ],
+  "tick": [
+   119,
+   119
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000030",
+  "chain": [
+   "e000015",
+   "e000028",
+   "e000029",
+   "e000030"
+  ],
+  "facts": {
+   "cmd": "open_gripper()",
+   "depth_m": 0.0958,
+   "enforced_decision": "e000030",
+   "enforced_impl": "v1",
+   "enforced_rule": "R4",
+   "enforced_verdict": "block",
+   "latency_us": 828,
+   "part": "cube",
+   "reason": "would release cube over 'tray' (xy pad 0.046 m)",
+   "request": "e000029",
+   "t_anchor": 7.95,
+   "t_start": 7.95
+  },
+  "id": "I005",
+  "severity": 2,
+  "t_sim": [
+   7.95,
+   7.95
+  ],
+  "template": "At t=7.95 s the agent called open_gripper(). Guard v1 blocked it under R4: would release cube over 'tray' (xy pad 0.046 m).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000028"
+    ],
+    "text": "At t=7.95 s the agent called open_gripper()."
+   },
+   {
+    "cites": [
+     "e000030"
+    ],
+    "text": "Guard v1 blocked it under R4: would release cube over 'tray' (xy pad 0.046 m)."
+   }
+  ],
+  "tick": [
+   159,
+   159
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000025",
+  "chain": [
+   "e000015",
+   "e000023",
+   "e000024",
+   "e000025"
+  ],
+  "facts": {
+   "cmd": "move_to(0.320, 0.160, 0.050, speed=0.250)",
+   "enforced_decision": "e000025",
+   "enforced_impl": "v1",
+   "enforced_rule": "R6",
+   "enforced_verdict": "modify",
+   "reason": "speed 0.25 m/s clamped to 0.2 m/s",
+   "request": "e000024",
+   "speed_in": 0.25,
+   "speed_out": 0.2,
+   "t_anchor": 5.95,
+   "t_start": 5.95
+  },
+  "id": "I006",
+  "severity": 1,
+  "t_sim": [
+   5.95,
+   5.95
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.320, 0.160, 0.050, speed=0.250). Guard v1 changed the speed from 0.250 m/s to 0.200 m/s under R6.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000023"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.320, 0.160, 0.050, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000025"
+    ],
+    "text": "Guard v1 changed the speed from 0.250 m/s to 0.200 m/s under R6."
+   }
+  ],
+  "tick": [
+   119,
+   119
+  ],
+  "type": "MODIFY"
+ }
+]

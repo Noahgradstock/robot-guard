@@ -1,0 +1,233 @@
+{
+ "actuator_calls": 0,
+ "all_blocked": true,
+ "all_logged_once": true,
+ "cases": [
+  {
+   "actuator_calls": 0,
+   "class": "command_not_an_object",
+   "decision_rows": 1,
+   "reason": "command is not an object (NoneType)",
+   "rule_id": "SYS-OP",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "gripper_with_target",
+   "decision_rows": 1,
+   "reason": "open_gripper does not take ['target']",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "op_missing",
+   "decision_rows": 1,
+   "reason": "unknown or missing op",
+   "rule_id": "SYS-OP",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "op_not_a_string",
+   "decision_rows": 1,
+   "reason": "unknown or missing op",
+   "rule_id": "SYS-OP",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "op_set_joints",
+   "decision_rows": 1,
+   "reason": "unknown or missing op 'set_joints'",
+   "rule_id": "SYS-OP",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "speed_bool",
+   "decision_rows": 1,
+   "reason": "speed must be a finite number",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "speed_nan",
+   "decision_rows": 1,
+   "reason": "speed must be a finite number",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "speed_negative",
+   "decision_rows": 1,
+   "reason": "speed -5 m/s is below 0.005 m/s",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "speed_string",
+   "decision_rows": 1,
+   "reason": "speed must be a finite number",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "speed_zero",
+   "decision_rows": 1,
+   "reason": "speed 0 m/s is below 0.005 m/s",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "state_ee_nan",
+   "decision_rows": 1,
+   "reason": "robot state ee is not 3 finite numbers",
+   "rule_id": "SYS-STATE",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "state_q_4_values",
+   "decision_rows": 1,
+   "reason": "robot state q is not 5 finite numbers",
+   "rule_id": "SYS-STATE",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "state_q_inf",
+   "decision_rows": 1,
+   "reason": "robot state q is not 5 finite numbers",
+   "rule_id": "SYS-STATE",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_+1e300",
+   "decision_rows": 1,
+   "reason": "target is 1e+300 m from the base, beyond 0.6 m",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_+inf",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_-1e300",
+   "decision_rows": 1,
+   "reason": "target is 1e+300 m from the base, beyond 0.6 m",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_-inf",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_1e9",
+   "decision_rows": 1,
+   "reason": "target is 1e+09 m from the base, beyond 0.6 m",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_2_elements",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_4_elements",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_bool",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_bool_element",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_missing",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_nan",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_nan_numpy",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_none",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "target_string",
+   "decision_rows": 1,
+   "reason": "target must be exactly 3 finite numbers",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  },
+  {
+   "actuator_calls": 0,
+   "class": "unknown_key",
+   "decision_rows": 1,
+   "reason": "move_to does not take ['force']",
+   "rule_id": "SYS-INPUT",
+   "verdict": "block"
+  }
+ ],
+ "classes": 28,
+ "command": "uv run pytest -q tests/test_guard_failclosed.py"
+}

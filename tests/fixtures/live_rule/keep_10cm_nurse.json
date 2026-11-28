@@ -1,0 +1,7 @@
+{
+  "label": "offline canned compile",
+  "what": "A hand-written answer in the exact JSON format claude -p must return for this sentence on top of policies/hospital.json (R1-R6). No model produced it. scripts/live_rule.py --offline feeds it through the same strict check as a live answer and labels it on screen and in the log.",
+  "sentence": "Keep at least 10 cm away from the nurse.",
+  "base_rules": "R1-R6 of policies/hospital.json",
+  "result": "{\"rules\": [{\"id\": \"R7\", \"type\": \"keep_out\", \"text\": \"Keep at least 10 cm away from the nurse.\", \"region\": \"person\", \"margin\": 0.1}], \"unsupported\": []}"
+}

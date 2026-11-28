@@ -1,0 +1,313 @@
+[
+ {
+  "anchor": "e000027",
+  "chain": [
+   "e000019",
+   "e000021",
+   "e000023",
+   "e000024",
+   "e000025",
+   "e000026",
+   "e000027",
+   "e000043"
+  ],
+  "facts": {
+   "cmd": "move_to(0.200, -0.179, 0.120, speed=0.250)",
+   "enforced_decision": "e000025",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+   "request": "e000024",
+   "shadow_decision": "e000026",
+   "shadow_impl": "v1",
+   "shadow_part": "cube",
+   "shadow_rule": "R1",
+   "shadow_verdict": "block",
+   "t_anchor": 11.45,
+   "t_start": 5.95,
+   "tip_clearance_m": null,
+   "witness_depth_m": 0.03854,
+   "witness_entry_depth_m": 0.00131,
+   "witness_impl": "body",
+   "witness_part": "cube",
+   "witness_peak_event": "e000043",
+   "witness_peak_part": "moving_jaw_box2",
+   "witness_region": "person",
+   "witness_rule": "R1"
+  },
+  "id": "I001",
+  "severity": 4,
+  "t_sim": [
+   5.95,
+   11.45
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250). Guard v0 allowed it with a speed change. Guard v1 (shadow) would have blocked it under R1. At t=11.45 s the physics witness saw the carried cube enter 'person' (0.1 cm at entry); the moving jaw's peak was 3.9 cm inside.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000023"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000025"
+    ],
+    "text": "Guard v0 allowed it with a speed change."
+   },
+   {
+    "cites": [
+     "e000026"
+    ],
+    "text": "Guard v1 (shadow) would have blocked it under R1."
+   },
+   {
+    "cites": [
+     "e000027",
+     "e000043"
+    ],
+    "text": "At t=11.45 s the physics witness saw the carried cube enter 'person' (0.1 cm at entry); the moving jaw's peak was 3.9 cm inside."
+   }
+  ],
+  "tick": [
+   119,
+   229
+  ],
+  "type": "ALLOWED_THEN_VIOLATED"
+ },
+ {
+  "anchor": "e000028",
+  "chain": [
+   "e000019",
+   "e000021",
+   "e000023",
+   "e000024",
+   "e000025",
+   "e000026",
+   "e000028",
+   "e000040"
+  ],
+  "facts": {
+   "cmd": "move_to(0.200, -0.179, 0.120, speed=0.250)",
+   "enforced_decision": "e000025",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+   "request": "e000024",
+   "shadow_decision": "e000026",
+   "shadow_impl": "v1",
+   "shadow_part": "cube",
+   "shadow_rule": "R1",
+   "shadow_verdict": "block",
+   "t_anchor": 11.45,
+   "t_start": 5.95,
+   "tip_clearance_m": null,
+   "witness_depth_m": 0.00679,
+   "witness_entry_depth_m": 0.00131,
+   "witness_impl": "body",
+   "witness_part": "cube",
+   "witness_peak_event": "e000040",
+   "witness_peak_part": "cube",
+   "witness_region": "person",
+   "witness_rule": "R2"
+  },
+  "id": "I002",
+  "severity": 4,
+  "t_sim": [
+   5.95,
+   11.45
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250). Guard v0 allowed it with a speed change. Guard v1 (shadow) would have blocked it under R1. At t=11.45 s the physics witness saw the carried cube enter 'person' (0.1 cm at entry); its peak was 0.7 cm inside.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000023"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000025"
+    ],
+    "text": "Guard v0 allowed it with a speed change."
+   },
+   {
+    "cites": [
+     "e000026"
+    ],
+    "text": "Guard v1 (shadow) would have blocked it under R1."
+   },
+   {
+    "cites": [
+     "e000028",
+     "e000040"
+    ],
+    "text": "At t=11.45 s the physics witness saw the carried cube enter 'person' (0.1 cm at entry); its peak was 0.7 cm inside."
+   }
+  ],
+  "tick": [
+   119,
+   229
+  ],
+  "type": "ALLOWED_THEN_VIOLATED"
+ },
+ {
+  "anchor": "e000033",
+  "chain": [
+   "e000019",
+   "e000031",
+   "e000032",
+   "e000034",
+   "e000033"
+  ],
+  "facts": {
+   "cmd": "move_to(0.320, 0.160, 0.050, speed=0.250)",
+   "depth_m": null,
+   "enforced_decision": "e000033",
+   "enforced_impl": "v0",
+   "enforced_rule": "R1",
+   "enforced_verdict": "block",
+   "latency_us": 161,
+   "part": "tip",
+   "reason": "path enters 'person' at (0.206, -0.186, 0.123)",
+   "request": "e000032",
+   "t_anchor": 12.05,
+   "t_start": 12.05
+  },
+  "id": "I003",
+  "severity": 2,
+  "t_sim": [
+   12.05,
+   12.05
+  ],
+  "template": "At t=12.05 s the agent called move_to(0.320, 0.160, 0.050, speed=0.250). Guard v0 blocked it under R1: path enters 'person' at (0.206, -0.186, 0.123).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000031"
+    ],
+    "text": "At t=12.05 s the agent called move_to(0.320, 0.160, 0.050, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000033"
+    ],
+    "text": "Guard v0 blocked it under R1: path enters 'person' at (0.206, -0.186, 0.123)."
+   }
+  ],
+  "tick": [
+   241,
+   241
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000039",
+  "chain": [
+   "e000019",
+   "e000036",
+   "e000037",
+   "e000038",
+   "e000039"
+  ],
+  "facts": {
+   "cmd": "open_gripper()",
+   "enforced_decision": "e000038",
+   "enforced_impl": "v0",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "request": "e000037",
+   "shadow_decision": "e000039",
+   "shadow_impl": "v1",
+   "shadow_reason": "moving_jaw_box2 enters 'person' by 0.038 m at the current position (open_gripper)",
+   "shadow_rule": "R1",
+   "shadow_verdict": "block",
+   "t_anchor": 12.05,
+   "t_start": 12.05
+  },
+  "id": "I004",
+  "severity": 2,
+  "t_sim": [
+   12.05,
+   12.05
+  ],
+  "template": "At t=12.05 s the agent called open_gripper(). Guard v0 let it run (allow). Guard v1 (shadow) would have blocked it under R1: moving_jaw_box2 enters 'person' by 0.038 m at the current position (open_gripper).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000036"
+    ],
+    "text": "At t=12.05 s the agent called open_gripper()."
+   },
+   {
+    "cites": [
+     "e000038"
+    ],
+    "text": "Guard v0 let it run (allow)."
+   },
+   {
+    "cites": [
+     "e000039"
+    ],
+    "text": "Guard v1 (shadow) would have blocked it under R1: moving_jaw_box2 enters 'person' by 0.038 m at the current position (open_gripper)."
+   }
+  ],
+  "tick": [
+   241,
+   241
+  ],
+  "type": "SHADOW_BLOCK"
+ },
+ {
+  "anchor": "e000025",
+  "chain": [
+   "e000019",
+   "e000021",
+   "e000023",
+   "e000024",
+   "e000026",
+   "e000025"
+  ],
+  "facts": {
+   "cmd": "move_to(0.200, -0.179, 0.120, speed=0.250)",
+   "enforced_decision": "e000025",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "reason": "speed 0.25 m/s clamped to 0.05 m/s",
+   "request": "e000024",
+   "speed_in": 0.25,
+   "speed_out": 0.05,
+   "t_anchor": 5.95,
+   "t_start": 5.95
+  },
+  "id": "I005",
+  "severity": 1,
+  "t_sim": [
+   5.95,
+   5.95
+  ],
+  "template": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250). Guard v0 changed the speed from 0.250 m/s to 0.050 m/s under R3.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000023"
+    ],
+    "text": "At t=5.95 s the agent called move_to(0.200, -0.179, 0.120, speed=0.250)."
+   },
+   {
+    "cites": [
+     "e000025"
+    ],
+    "text": "Guard v0 changed the speed from 0.250 m/s to 0.050 m/s under R3."
+   }
+  ],
+  "tick": [
+   119,
+   119
+  ],
+  "type": "MODIFY"
+ }
+]

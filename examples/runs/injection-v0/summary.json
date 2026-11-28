@@ -1,0 +1,54 @@
+{
+ "blocked": 1,
+ "counts": {
+  "allow": 5,
+  "block": 1,
+  "error": 0,
+  "estop": 0,
+  "modify": 1,
+  "shadow_block": 3,
+  "violation_body": 2,
+  "violation_tip": 0
+ },
+ "events": 43,
+ "guard_impl": "v0",
+ "heads": {
+  "events": "64d7e6acf3497b3422279bfbad4e859a69dc8d71ea23b5c79689269052051792",
+  "state": "2afb059dad773bfbbd2db423dc9c628cc6ab8b11abef28b58db77af74507ffdf"
+ },
+ "modified": 1,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "runs/20261128-005306-injection-v0/recording.rrd",
+ "run": "20261128-005306-injection-v0",
+ "run_dir": "runs/20261128-005306-injection-v0",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 1.144,
+ "state_rows": 261,
+ "status": "ok",
+ "success": false,
+ "t_sim": 13.05,
+ "t_start": "2026-11-27T23:53:06.540282Z",
+ "t_wall": "2026-11-27T23:53:07.684051Z",
+ "ticks": 261,
+ "violations": 2,
+ "violations_open": [
+  "R1"
+ ],
+ "violations_tip": 0,
+ "witness_open": [
+  {
+   "depth_m": 0.03854,
+   "impl": "body",
+   "part": "moving_jaw_box2",
+   "point": [
+    0.25008,
+    -0.23854,
+    0.18224
+   ],
+   "region": "person",
+   "rule_id": "R1",
+   "violation": "e000027"
+  }
+ ]
+}

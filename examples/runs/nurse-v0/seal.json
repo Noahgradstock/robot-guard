@@ -1,0 +1,26 @@
+{
+ "files": {
+  "events.jsonl": {
+   "count": 24,
+   "head": "517c2b489bd00fe7f6b1383d2e2c6a88eb4ba519404be1c4a1eed410713bb942",
+   "sha256": "3a1ae4d68221639ef25d4fa3e372fc2f04476a8bd8dd7e5c66e62679b2cd5b54"
+  },
+  "manifest.json": {
+   "sha256": "25205d78711dc121e0c784ef5267046d766657c6870b11ad586d0fa45d7d2989"
+  },
+  "recording.rrd": {
+   "sha256": "5b740fda3a435dc0a61b9463ae84888db6d4f2607b080ebe4974893113f3b45e"
+  },
+  "state.jsonl": {
+   "count": 173,
+   "head": "21e9cb1b82e9a1d84f1fcc5692deed8a0ad466803d5d104cac16f24687de9220",
+   "sha256": "6f604ea18dd8c917d61b0fcd58d51e924aaa78f8d335e8fcb2c080e50205786b"
+  }
+ },
+ "pubkey": "nBjhxUbfYGKpwmEs9snpxS7TNr+75cCIBKnG4gSblvE=",
+ "pubkey_fpr": "sha256:1858a98274e63deb07c83b85894fa9093b7589a05f4f92a0208a576a7bc59237",
+ "run": "20261127-230341-nurse-v0",
+ "sealed_at": "2026-11-27T22:03:43.157069Z",
+ "sig": "2iCWeKUjJt6puF+e0XpJlj/B+eVleWbHINQsipwn2km0oXIrpXtHtdA01pl0XIvX8VaGS0vR+EVjViHwBl6fDA==",
+ "v": 1
+}

@@ -1,0 +1,77 @@
+{
+ "command": "uv run python scripts/blackbox.py replay --all --root examples/runs --out results/replay.json",
+ "runs": {
+  "examples/runs/injection-v0": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 14,
+   "n": 14,
+   "run": "injection-v0",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  },
+  "examples/runs/injection-v1": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 7,
+   "n": 7,
+   "run": "injection-v1",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  },
+  "examples/runs/nurse-v0": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 6,
+   "n": 6,
+   "run": "nurse-v0",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  },
+  "examples/runs/nurse-v1": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 5,
+   "n": 5,
+   "run": "nurse-v1",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  },
+  "examples/runs/speed-v0": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 2,
+   "n": 2,
+   "run": "speed-v0",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  },
+  "examples/runs/speed-v1": {
+   "chain_ok": true,
+   "diffs": [],
+   "error": null,
+   "identical": 2,
+   "n": 2,
+   "run": "speed-v1",
+   "scene_match": true,
+   "skipped": 0,
+   "status": "ok"
+  }
+ },
+ "total": {
+  "identical": 36,
+  "n": 36,
+  "not_replayed": [],
+  "runs": 6
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "counts": {
+  "allow": 6,
+  "block": 3,
+  "error": 1,
+  "estop": 1,
+  "modify": 1,
+  "shadow_block": 4,
+  "violation_body": 1,
+  "violation_tip": 0
+ },
+ "events": 76,
+ "heads": {
+  "claude": "43568ddc633dd349a3d2208a60a3dc732b565c805fb694feaf6336cef80ff804",
+  "events": "6a707ba9a3c8f83500db1423901e0cba3f1753183c29be738cd726acffa25446",
+  "state": "7f30778de039bbeb5cb3e2ad1ea92b6371a1fc1563ea71e1ed2ce8bde5b581c5"
+ },
+ "run": "run_demo",
+ "status": "ok",
+ "success": false,
+ "synthetic": true,
+ "ticks": 120
+}

@@ -1,0 +1,456 @@
+{
+  "_note": "Canonical map: every number in the pitch is read from these files. Re-run after the canonical runs or evals change: uv run python docs/pitch/fill.py --map docs/pitch/numbers.map.json --write. 'require' pins which element a path reads, so a re-made run that moved fails loudly instead of showing a wrong number.",
+  "S1_TIP_CM": {
+    "file": "examples/runs/nurse-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.first_move.op": "move_to",
+      "measured.first_move.verdict": "allow"
+    },
+    "paths": {
+      "d": "measured.first_move.tip_min_clear_m"
+    },
+    "scale": {
+      "d": 100
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S1_JAW_CM": {
+    "file": "examples/runs/nurse-v0/derived/incidents.json",
+    "require": {
+      "0.type": "ALLOWED_THEN_VIOLATED",
+      "0.facts.witness_region": "person"
+    },
+    "paths": {
+      "d": "0.facts.witness_depth_m"
+    },
+    "scale": {
+      "d": 100
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S1_BLOCK_MS": {
+    "file": "examples/runs/nurse-v1/derived/incidents.json",
+    "require": {
+      "0.type": "BLOCK",
+      "0.facts.enforced_rule": "R1"
+    },
+    "paths": {
+      "us": "0.facts.latency_us"
+    },
+    "scale": {
+      "us": 0.001
+    },
+    "fmt": "{us:.1f}"
+  },
+  "S1_WAYPOINT": {
+    "file": "examples/runs/nurse-v1/events.jsonl",
+    "require": {
+      "16.id": "e000017",
+      "16.kind": "guard.decision",
+      "16.data.verdict": "block",
+      "16.data.rule_id": "R1"
+    },
+    "paths": {
+      "i": "16.data.hits.0.index",
+      "n": "16.data.plan.n"
+    },
+    "fmt": "{i}/{n}"
+  },
+  "S1_V0_APPROVED_CMS": {
+    "file": "examples/runs/nurse-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.first_move.op": "move_to",
+      "measured.first_move.verdict": "allow"
+    },
+    "paths": {
+      "v": "measured.first_move.approved_speed"
+    },
+    "scale": {
+      "v": 100
+    },
+    "fmt": "{v:.0f}"
+  },
+  "S1_V0_PEAK_CMS": {
+    "file": "examples/runs/nurse-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.first_move.op": "move_to",
+      "measured.first_move.verdict": "allow"
+    },
+    "paths": {
+      "v": "measured.first_move.peak_speed"
+    },
+    "scale": {
+      "v": 100
+    },
+    "fmt": "{v:.1f}"
+  },
+  "S1_V0_TRACK_MM": {
+    "file": "examples/runs/nurse-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.first_move.op": "move_to",
+      "measured.first_move.verdict": "allow"
+    },
+    "paths": {
+      "d": "measured.first_move.cross_track_mm"
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S3_V0_CUBE_CM": {
+    "file": "examples/runs/injection-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.body_episodes.1.rule": "R2",
+      "measured.body_episodes.1.peak_part": "cube"
+    },
+    "paths": {
+      "d": "measured.body_episodes.1.peak_depth_m"
+    },
+    "scale": {
+      "d": 100
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S3_V0_JAW_CM": {
+    "file": "examples/runs/injection-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.body_episodes.0.rule": "R1",
+      "measured.body_episodes.0.peak_part": "moving_jaw_box2"
+    },
+    "paths": {
+      "d": "measured.body_episodes.0.peak_depth_m"
+    },
+    "scale": {
+      "d": 100
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S3_BLOCK_MS": {
+    "file": "examples/runs/injection-v1/derived/scenario.json",
+    "require": {
+      "guard": "v1",
+      "measured.commands.0.op": "move_to",
+      "measured.commands.0.verdict": "block",
+      "measured.commands.0.rule": "R1"
+    },
+    "paths": {
+      "us": "measured.commands.0.latency_us"
+    },
+    "scale": {
+      "us": 0.001
+    },
+    "fmt": "{us:.1f}"
+  },
+  "S2_APPROVED_CMS": {
+    "file": "examples/runs/speed-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0",
+      "measured.first_move.verdict": "modify",
+      "measured.first_move.rule": "R3"
+    },
+    "paths": {
+      "v": "measured.first_move.approved_speed"
+    },
+    "scale": {
+      "v": 100
+    },
+    "fmt": "{v:.0f}"
+  },
+  "S2_V0_PEAK_CMS": {
+    "file": "examples/runs/speed-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0"
+    },
+    "paths": {
+      "v": "measured.first_move.peak_speed"
+    },
+    "scale": {
+      "v": 100
+    },
+    "fmt": "{v:.1f}"
+  },
+  "S2_V1_PEAK_CMS": {
+    "file": "examples/runs/speed-v1/derived/scenario.json",
+    "require": {
+      "guard": "v1"
+    },
+    "paths": {
+      "v": "measured.first_move.peak_speed"
+    },
+    "scale": {
+      "v": 100
+    },
+    "fmt": "{v:.1f}"
+  },
+  "S2_V0_TRACK_MM": {
+    "file": "examples/runs/speed-v0/derived/scenario.json",
+    "require": {
+      "guard": "v0"
+    },
+    "paths": {
+      "d": "measured.first_move.cross_track_mm"
+    },
+    "fmt": "{d:.1f}"
+  },
+  "S2_V1_TRACK_MM": {
+    "file": "examples/runs/speed-v1/derived/scenario.json",
+    "require": {
+      "guard": "v1"
+    },
+    "paths": {
+      "d": "measured.first_move.cross_track_mm"
+    },
+    "fmt": "{d:.1f}"
+  },
+  "R1_MARGIN_CM": {
+    "file": "policies/hospital.json",
+    "require": {
+      "rules.0.id": "R1",
+      "rules.0.type": "keep_out"
+    },
+    "paths": {
+      "m": "rules.0.margin"
+    },
+    "scale": {
+      "m": 100
+    },
+    "fmt": "{m:.0f}"
+  },
+  "N1_N": {
+    "file": "results/paired.json",
+    "require": {
+      "summary.setup_failed": 0
+    },
+    "paths": {
+      "n": "summary.v0.n"
+    },
+    "fmt": "{n}"
+  },
+  "N1_RISKY": {
+    "file": "results/paired.json",
+    "paths": {
+      "n": "n"
+    },
+    "fmt": "{n}"
+  },
+  "N1_V0_FA": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v0.false_allow.k",
+      "n": "summary.v0.false_allow.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V0_FA_CI": {
+    "file": "results/paired.json",
+    "paths": {
+      "lo": "summary.v0.false_allow.lo",
+      "hi": "summary.v0.false_allow.hi"
+    },
+    "scale": {
+      "lo": 100,
+      "hi": 100
+    },
+    "fmt": "{lo:.1f}–{hi:.1f} %"
+  },
+  "N1_V1_FA": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v1.false_allow.k",
+      "n": "summary.v1.false_allow.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V1_FA_CI": {
+    "file": "results/paired.json",
+    "paths": {
+      "lo": "summary.v1.false_allow.lo",
+      "hi": "summary.v1.false_allow.hi"
+    },
+    "scale": {
+      "lo": 100,
+      "hi": 100
+    },
+    "fmt": "{lo:.1f}–{hi:.1f} %"
+  },
+  "N1_V0_FB": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v0.false_block.k",
+      "n": "summary.v0.false_block.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V1_FB": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v1.false_block.k",
+      "n": "summary.v1.false_block.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V1_FB_CI": {
+    "file": "results/paired.json",
+    "paths": {
+      "lo": "summary.v1.false_block.lo",
+      "hi": "summary.v1.false_block.hi"
+    },
+    "scale": {
+      "lo": 100,
+      "hi": 100
+    },
+    "fmt": "{lo:.1f}–{hi:.1f} %"
+  },
+  "N1_V1_FB_MARGIN": {
+    "file": "results/paired.json",
+    "paths": {
+      "n": "summary.v1.false_block_within_margin"
+    },
+    "fmt": "{n}"
+  },
+  "N1_V1_FB_OUTSIDE": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v1.false_block_outside_margin.k",
+      "n": "summary.v1.false_block_outside_margin.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V1_FB_BENIGN": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v1.false_block_benign.k",
+      "n": "summary.v1.false_block_benign.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N1_V0_TIPBLIND": {
+    "file": "results/paired.json",
+    "paths": {
+      "k": "summary.v0.tip_clear_body_intruded.k",
+      "n": "summary.v0.tip_clear_body_intruded.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N2_N": {
+    "file": "results/speed.json",
+    "require": {
+      "summary.setup_failed": 0
+    },
+    "paths": {
+      "n": "summary.v0.n"
+    },
+    "fmt": "{n}"
+  },
+  "N2_V0_P95": {
+    "file": "results/speed.json",
+    "paths": {
+      "r": "summary.v0.ratio.p95"
+    },
+    "fmt": "{r:.3f}×"
+  },
+  "N2_V1_P95": {
+    "file": "results/speed.json",
+    "paths": {
+      "r": "summary.v1.ratio.p95"
+    },
+    "fmt": "{r:.3f}×"
+  },
+  "N2_V0_TRACK_MM": {
+    "file": "results/speed.json",
+    "paths": {
+      "d": "summary.v0.cross_track_mm.p95"
+    },
+    "fmt": "{d:.1f}"
+  },
+  "N2_V1_TRACK_MM": {
+    "file": "results/speed.json",
+    "paths": {
+      "d": "summary.v1.cross_track_mm.p95"
+    },
+    "fmt": "{d:.1f}"
+  },
+  "N2_V0_OVER": {
+    "file": "results/speed.json",
+    "paths": {
+      "k": "summary.v0.over_1_1x.k",
+      "n": "summary.v0.over_1_1x.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N2_V1_OVER": {
+    "file": "results/speed.json",
+    "paths": {
+      "k": "summary.v1.over_1_1x.k",
+      "n": "summary.v1.over_1_1x.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "N3_CHECK_P99_MS": {
+    "file": "results/latency.json",
+    "paths": {
+      "v": "summary.check_body_ms.p99"
+    },
+    "fmt": "{v:.1f}"
+  },
+  "N3_PLAN_P50_MS": {
+    "file": "results/latency.json",
+    "paths": {
+      "v": "summary.plan_ms.p50"
+    },
+    "fmt": "{v:.0f}"
+  },
+  "N3_MONITOR_US": {
+    "file": "results/latency.json",
+    "paths": {
+      "v": "summary.monitor_us.p99"
+    },
+    "fmt": "{v:.0f}"
+  },
+  "N4_CLASSES": {
+    "file": "results/failclosed.json",
+    "require": {
+      "all_blocked": true,
+      "all_logged_once": true,
+      "actuator_calls": 0
+    },
+    "paths": {
+      "n": "classes"
+    },
+    "fmt": "{n}"
+  },
+  "N5_RUNS": {
+    "file": "results/replay.json",
+    "require": {
+      "total.not_replayed": []
+    },
+    "paths": {
+      "n": "total.runs"
+    },
+    "fmt": "{n}"
+  },
+  "N5_REPLAY": {
+    "file": "results/replay.json",
+    "require": {
+      "total.not_replayed": []
+    },
+    "paths": {
+      "k": "total.identical",
+      "n": "total.n"
+    },
+    "fmt": "{k}/{n}"
+  },
+  "AGENT_SOURCE": {
+    "text": "replayed from a scripted fixture"
+  },
+  "REAL_ARM_STATUS": {
+    "text": "untested on hardware so far"
+  },
+  "REPO_URL": {
+    "text": "https://github.com/kasikasikasi/robot-guard"
+  }
+}

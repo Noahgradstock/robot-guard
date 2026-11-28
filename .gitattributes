@@ -1,0 +1,2 @@
+# Internal notes stay in the private repo: `git archive` and docs/internal/make_public_snapshot.py skip them.
+/docs/internal export-ignore

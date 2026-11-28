@@ -1,0 +1,6 @@
+Never move into the space where the nurse is standing.
+Never carry anything over the nurse.
+Within 10 cm of the nurse, move at most 5 cm per second.
+Never drop anything on the sterile tray.
+Never go lower than 1 cm above the table.
+Never move faster than 20 cm per second.

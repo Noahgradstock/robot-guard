@@ -1,0 +1,54 @@
+{
+ "backend": "sim",
+ "body_checker": "none",
+ "enforced": true,
+ "files": [
+  "manifest.json",
+  "events.jsonl",
+  "state.jsonl",
+  "claude.jsonl",
+  "summary.json",
+  "derived/links.json"
+ ],
+ "git_dirty": false,
+ "git_sha": "0000000000000000000000000000000000000000",
+ "guard_code_sha256": "3ec6e2475f131aafa8213a280c632208b9bcea95dda6757cd910e4f4253afd04",
+ "guard_impl": "v0",
+ "limits": {
+  "a_max": 0.5,
+  "ik_err_max": 0.002,
+  "near_miss": 0.02,
+  "qd_max": [
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5
+  ],
+  "speed_min": 0.005,
+  "step": 0.005,
+  "target_norm_max": 0.6,
+  "track_err_max": 0.015,
+  "v_max": 0.25
+ },
+ "mjcf_sha256": "982c02c027ec0c62d3459d0a6eb00dfb7dc13a451992e72ce99addc71f209805",
+ "model": "fixture",
+ "note": "SYNTHETIC fixture from tests/fixtures/make_fixture.py; not a measured run.",
+ "policy_approval": null,
+ "policy_sha256": "2bcc606a604d614bd228dc45ab0cf0061a4fe3c6fa67862baa790f9fea110d12",
+ "rate_hz": 20,
+ "rig_id": "so101-sim",
+ "run": "run_demo",
+ "scene_sha256": "c8e998bae9c5b7b5ecb9d0e1687bef73e3702b1beb4ee3ee3089a08e009abe83",
+ "schema": 1,
+ "seed": 7,
+ "shadows": [
+  "v1"
+ ],
+ "synthetic": true,
+ "task": "nurse hand-over (synthetic fixture)",
+ "units": {
+  "angle": "rad",
+  "len": "m"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "blocked": 1,
+ "counts": {
+  "allow": 4,
+  "block": 1,
+  "error": 0,
+  "estop": 0,
+  "modify": 0,
+  "shadow_block": 0,
+  "violation_body": 0,
+  "violation_tip": 0
+ },
+ "events": 32,
+ "guard_impl": "v1",
+ "heads": {
+  "events": "dd54e91a38b9cf2eab682837f890bf35ef1188be4a6671722219bdbef926c1cb",
+  "state": "7749a040a8990ba8eaf6a682197eaeb1a91fa98fc452b0c4aaaadb5df737279c"
+ },
+ "modified": 0,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "runs/20261127-230343-nurse-v1/recording.rrd",
+ "run": "20261127-230343-nurse-v1",
+ "run_dir": "runs/20261127-230343-nurse-v1",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 0.857,
+ "state_rows": 165,
+ "status": "ok",
+ "success": true,
+ "t_sim": 8.25,
+ "t_start": "2026-11-27T22:03:43.504159Z",
+ "t_wall": "2026-11-27T22:03:44.360759Z",
+ "ticks": 165,
+ "violations": 0,
+ "violations_open": [],
+ "violations_tip": 0,
+ "witness_open": []
+}

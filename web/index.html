@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Incident Review · robot-guard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="robot-guard: all runs">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5 20 6v6.2c0 4.6-3.3 8.1-8 9.3-4.7-1.2-8-4.7-8-9.3V6l8-3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M8.2 12.4 11 15.1l4.9-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">robot-guard</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-product">Incident Review</span>
+    </a>
+    <nav class="topnav" aria-label="Views">
+      <a href="#/" data-nav="runs">Runs</a>
+      <a href="#/" data-nav="policy" id="nav-policy">Policy</a>
+    </nav>
+    <div class="topmeta">
+      <span class="pulse" aria-hidden="true"></span>
+      <span>local black box · 127.0.0.1</span>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer class="foot">
+    <span>Claude plans. Plain code decides. A black box explains every decision.</span>
+    <span>Logs are hash-chained: tamper-evident, not tamper-proof. Not a certified safety function.</span>
+  </footer>
+</body>
+</html>

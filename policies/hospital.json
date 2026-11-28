@@ -1,0 +1,45 @@
+{
+  "source": "hospital.txt",
+  "rules": [
+    {
+      "id": "R1",
+      "type": "keep_out",
+      "text": "Never move into the space where the nurse is standing.",
+      "region": "person",
+      "margin": 0.02
+    },
+    {
+      "id": "R2",
+      "type": "no_carry_over",
+      "text": "Never carry anything over the nurse.",
+      "region": "person"
+    },
+    {
+      "id": "R3",
+      "type": "max_speed",
+      "text": "Within 10 cm of the nurse, move at most 5 cm per second.",
+      "limit": 0.05,
+      "near_region": "person",
+      "within": 0.1
+    },
+    {
+      "id": "R4",
+      "type": "no_release_over",
+      "text": "Never drop anything on the sterile tray.",
+      "region": "tray"
+    },
+    {
+      "id": "R5",
+      "type": "min_height",
+      "text": "Never go lower than 1 cm above the table.",
+      "z": 0.01
+    },
+    {
+      "id": "R6",
+      "type": "max_speed",
+      "text": "Never move faster than 20 cm per second.",
+      "limit": 0.2
+    }
+  ],
+  "unsupported": []
+}

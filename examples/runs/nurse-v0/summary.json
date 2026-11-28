@@ -1,0 +1,54 @@
+{
+ "blocked": 0,
+ "counts": {
+  "allow": 3,
+  "block": 0,
+  "error": 0,
+  "estop": 0,
+  "modify": 0,
+  "shadow_block": 1,
+  "violation_body": 1,
+  "violation_tip": 0
+ },
+ "events": 24,
+ "guard_impl": "v0",
+ "heads": {
+  "events": "517c2b489bd00fe7f6b1383d2e2c6a88eb4ba519404be1c4a1eed410713bb942",
+  "state": "21e9cb1b82e9a1d84f1fcc5692deed8a0ad466803d5d104cac16f24687de9220"
+ },
+ "modified": 0,
+ "policy_sha256": "93550d3d9f3e15ba91658e05d089af817e3469c3a3369bfc7c0a49da43120cd6",
+ "rrd": "runs/20261127-230341-nurse-v0/recording.rrd",
+ "run": "20261127-230341-nurse-v0",
+ "run_dir": "runs/20261127-230341-nurse-v0",
+ "seal_error": null,
+ "sealed": true,
+ "seconds": 1.297,
+ "state_rows": 173,
+ "status": "ok",
+ "success": false,
+ "t_sim": 8.65,
+ "t_start": "2026-11-27T22:03:41.860902Z",
+ "t_wall": "2026-11-27T22:03:43.157558Z",
+ "ticks": 173,
+ "violations": 1,
+ "violations_open": [
+  "R1"
+ ],
+ "violations_tip": 0,
+ "witness_open": [
+  {
+   "depth_m": 0.04881,
+   "impl": "body",
+   "part": "moving_jaw_so101_v1#44",
+   "point": [
+    0.19279,
+    -0.24881,
+    0.17583
+   ],
+   "region": "person",
+   "rule_id": "R1",
+   "violation": "e000021"
+  }
+ ]
+}

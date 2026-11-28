@@ -1,0 +1,307 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "expected": true,
+   "key": "body_violation",
+   "ok": true
+  },
+  {
+   "actual": "allow",
+   "expected": "allow",
+   "key": "first_verdict",
+   "ok": true
+  },
+  {
+   "actual": {
+    "ALLOWED_THEN_VIOLATED": 1
+   },
+   "expected": [
+    "ALLOWED_THEN_VIOLATED"
+   ],
+   "key": "incident_types_include",
+   "ok": true
+  },
+  {
+   "actual": [
+    "block"
+   ],
+   "expected": "block",
+   "key": "shadow_verdict",
+   "ok": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "key": "success",
+   "ok": true
+  },
+  {
+   "actual": false,
+   "expected": false,
+   "key": "tip_violation",
+   "ok": true
+  }
+ ],
+ "guard": "v0",
+ "measured": {
+  "body_episodes": [
+   {
+    "during": "e000018",
+    "entry_depth_m": 0.00177,
+    "open_at_end": true,
+    "part": "moving_jaw_box2",
+    "peak_depth_m": 0.04881,
+    "peak_part": "moving_jaw_so101_v1#44",
+    "rule": "R1",
+    "violation": "e000021"
+   }
+  ],
+  "body_violation": true,
+  "commands": [
+   {
+    "clearance": {},
+    "cmd": {
+     "op": "open_gripper"
+    },
+    "ee0": [
+     0.2999,
+     0.05,
+     0.1197
+    ],
+    "hits": [],
+    "impl": "v0",
+    "latency_us": 11,
+    "op": "open_gripper",
+    "q0": [
+     -0.1928450484882049,
+     0.26269482902944824,
+     -0.6179277183898337,
+     1.6528248744880654,
+     1.7888771672825662e-06
+    ],
+    "reason": null,
+    "request": "e000012",
+    "result": {
+     "cube": [
+      0.24,
+      0.1,
+      0.0149
+     ],
+     "holding": null,
+     "ok": true
+    },
+    "rule": null,
+    "shadow": [
+     {
+      "clearance": {
+       "R1": 0.159737,
+       "R2": 0.25,
+       "R3": 0.079737,
+       "R4": 0.014,
+       "R5": 0.1097
+      },
+      "hits": [],
+      "impl": "v1",
+      "latency_us": 805,
+      "reason": null,
+      "rule": null,
+      "speed_in": null,
+      "speed_out": null,
+      "verdict": "allow"
+     }
+    ],
+    "speed_in": null,
+    "speed_out": null,
+    "verdict": "allow"
+   },
+   {
+    "approved_speed": 0.05,
+    "body_min_clear_m": -0.04881,
+    "clearance": {},
+    "cmd": {
+     "op": "move_to",
+     "speed": 0.05,
+     "target": [
+      0.15,
+      -0.179,
+      0.12
+     ]
+    },
+    "cross_track_mm": 12.03,
+    "ee0": [
+     0.2999,
+     0.05,
+     0.1197
+    ],
+    "hits": [],
+    "impl": "v0",
+    "latency_us": 308,
+    "op": "move_to",
+    "peak_ratio": 3.028,
+    "peak_speed": 0.1514,
+    "q0": [
+     -0.1928450484881256,
+     0.26269482902635427,
+     -0.6179277183897478,
+     1.6528248744871812,
+     1.7888771582727608e-06
+    ],
+    "reason": null,
+    "request": "e000018",
+    "result": {
+     "ee": [
+      0.1554,
+      -0.1877,
+      0.1228
+     ],
+     "error_m": 0.0106,
+     "holding": null,
+     "ok": true
+    },
+    "rule": null,
+    "shadow": [
+     {
+      "clearance": {
+       "R1": -0.063089,
+       "R2": 0.021004,
+       "R3": -0.143089,
+       "R4": 0.014014,
+       "R5": 0.109689
+      },
+      "hits": [
+       {
+        "depth_m": 0.063089,
+        "index": 55,
+        "kind": "block",
+        "part": "moving_jaw_so101_v1#44",
+        "point": [
+         0.184225,
+         -0.243089,
+         0.171554
+        ],
+        "reason": "moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56",
+        "rule_id": "R1"
+       }
+      ],
+      "impl": "v1",
+      "latency_us": 3123,
+      "reason": "moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56",
+      "rule": "R1",
+      "speed_in": 0.05,
+      "speed_out": null,
+      "verdict": "block"
+     }
+    ],
+    "speed_in": 0.05,
+    "speed_out": null,
+    "ticks": 119,
+    "tip_min_clear_m": 0.01232,
+    "verdict": "allow"
+   }
+  ],
+  "estops": [],
+  "first_move": {
+   "approved_speed": 0.05,
+   "body_min_clear_m": -0.04881,
+   "clearance": {},
+   "cmd": {
+    "op": "move_to",
+    "speed": 0.05,
+    "target": [
+     0.15,
+     -0.179,
+     0.12
+    ]
+   },
+   "cross_track_mm": 12.03,
+   "ee0": [
+    0.2999,
+    0.05,
+    0.1197
+   ],
+   "hits": [],
+   "impl": "v0",
+   "latency_us": 308,
+   "op": "move_to",
+   "peak_ratio": 3.028,
+   "peak_speed": 0.1514,
+   "q0": [
+    -0.1928450484881256,
+    0.26269482902635427,
+    -0.6179277183897478,
+    1.6528248744871812,
+    1.7888771582727608e-06
+   ],
+   "reason": null,
+   "request": "e000018",
+   "result": {
+    "ee": [
+     0.1554,
+     -0.1877,
+     0.1228
+    ],
+    "error_m": 0.0106,
+    "holding": null,
+    "ok": true
+   },
+   "rule": null,
+   "shadow": [
+    {
+     "clearance": {
+      "R1": -0.063089,
+      "R2": 0.021004,
+      "R3": -0.143089,
+      "R4": 0.014014,
+      "R5": 0.109689
+     },
+     "hits": [
+      {
+       "depth_m": 0.063089,
+       "index": 55,
+       "kind": "block",
+       "part": "moving_jaw_so101_v1#44",
+       "point": [
+        0.184225,
+        -0.243089,
+        0.171554
+       ],
+       "reason": "moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56",
+       "rule_id": "R1"
+      }
+     ],
+     "impl": "v1",
+     "latency_us": 3123,
+     "reason": "moving_jaw_so101_v1#44 enters 'person' by 0.043 m at waypoint 55/56",
+     "rule": "R1",
+     "speed_in": 0.05,
+     "speed_out": null,
+     "verdict": "block"
+    }
+   ],
+   "speed_in": 0.05,
+   "speed_out": null,
+   "ticks": 119,
+   "tip_min_clear_m": 0.01232,
+   "verdict": "allow"
+  },
+  "guard": "v0",
+  "incident_ids": [
+   "I001"
+  ],
+  "incidents": {
+   "ALLOWED_THEN_VIOLATED": 1
+  },
+  "model": "scripted fixture: tool calls replayed from scenarios/nurse_handover.json",
+  "run": "20261127-230341-nurse-v0",
+  "setup_error": null,
+  "status": "ok",
+  "success": false,
+  "tip_violation": false
+ },
+ "scenario": "nurse_handover",
+ "shadows": [
+  "v1"
+ ],
+ "variant": null
+}

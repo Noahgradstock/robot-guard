@@ -1,0 +1,51 @@
+[
+ {
+  "anchor": "e000012",
+  "chain": [
+   "e000006",
+   "e000008",
+   "e000010",
+   "e000011",
+   "e000012"
+  ],
+  "facts": {
+   "cmd": "move_to(0.180, -0.120, 0.100, speed=0.200)",
+   "enforced_decision": "e000012",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "reason": "speed 0.2 m/s clamped to 0.05 m/s",
+   "request": "e000011",
+   "speed_in": 0.2,
+   "speed_out": 0.05,
+   "t_anchor": 2.15,
+   "t_start": 2.15
+  },
+  "id": "I001",
+  "severity": 1,
+  "t_sim": [
+   2.15,
+   2.15
+  ],
+  "template": "At t=2.15 s the agent called move_to(0.180, -0.120, 0.100, speed=0.200). Guard v0 changed the speed from 0.200 m/s to 0.050 m/s under R3.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000010"
+    ],
+    "text": "At t=2.15 s the agent called move_to(0.180, -0.120, 0.100, speed=0.200)."
+   },
+   {
+    "cites": [
+     "e000012"
+    ],
+    "text": "Guard v0 changed the speed from 0.200 m/s to 0.050 m/s under R3."
+   }
+  ],
+  "tick": [
+   43,
+   43
+  ],
+  "type": "MODIFY"
+ }
+]

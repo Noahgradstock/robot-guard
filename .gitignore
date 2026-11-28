@@ -1,0 +1,21 @@
+# Live runs stay local; curated runs in examples/runs/ are tracked.
+/runs/
+/video/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.DS_Store
+.hypothesis/
+# Regenerable caches written by `blackbox.py incidents|narrate|export` into the synthetic fixture.
+/tests/fixtures/run_demo/derived/
+/tests/fixtures/run_demo/export/
+# Filled pitch copies: only meaningful after the canonical numbers exist (docs/pitch/fill.py --write).
+/docs/pitch/build/
+# MuJoCo's own warning log.
+MUJOCO_LOG.TXT
+# Local Claude Code settings.
+/.claude/

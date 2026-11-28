@@ -1,0 +1,572 @@
+[
+ {
+  "anchor": "e000017",
+  "chain": [
+   "e000003",
+   "c000006",
+   "e000013",
+   "e000014",
+   "e000015",
+   "e000016",
+   "e000017",
+   "e000024",
+   "c000008"
+  ],
+  "facts": {
+   "cmd": "move_to(0.150, -0.179, 0.120, speed=0.050)",
+   "enforced_decision": "e000015",
+   "enforced_impl": "v0",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "policy_sha256": "2bcc606a604d614bd228dc45ab0cf0061a4fe3c6fa67862baa790f9fea110d12",
+   "request": "e000014",
+   "shadow_decision": "e000016",
+   "shadow_impl": "v1",
+   "shadow_part": "moving_jaw_box2",
+   "shadow_rule": "R1",
+   "shadow_verdict": "block",
+   "t_anchor": 0.55,
+   "t_start": 0.2,
+   "tip_clearance_m": 0.001,
+   "witness_depth_m": 0.0537,
+   "witness_entry_depth_m": 0.0019,
+   "witness_impl": "body",
+   "witness_part": "moving_jaw_box2",
+   "witness_peak_event": "e000024",
+   "witness_peak_part": "moving_jaw_box2",
+   "witness_region": "person",
+   "witness_rule": "R1"
+  },
+  "id": "I001",
+  "severity": 4,
+  "t_sim": [
+   0.2,
+   0.55
+  ],
+  "template": "At t=0.20 s the agent called move_to(0.150, -0.179, 0.120, speed=0.050). Guard v0 allowed it: its clearance to R1 was 0.1 cm. Guard v1 (shadow) would have blocked it under R1. At t=0.55 s the physics witness saw the moving jaw enter 'person' (0.2 cm at entry); its peak was 5.4 cm inside.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000013"
+    ],
+    "text": "At t=0.20 s the agent called move_to(0.150, -0.179, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000015"
+    ],
+    "text": "Guard v0 allowed it: its clearance to R1 was 0.1 cm."
+   },
+   {
+    "cites": [
+     "e000016"
+    ],
+    "text": "Guard v1 (shadow) would have blocked it under R1."
+   },
+   {
+    "cites": [
+     "e000017",
+     "e000024"
+    ],
+    "text": "At t=0.55 s the physics witness saw the moving jaw enter 'person' (0.2 cm at entry); its peak was 5.4 cm inside."
+   }
+  ],
+  "tick": [
+   4,
+   11
+  ],
+  "type": "ALLOWED_THEN_VIOLATED"
+ },
+ {
+  "anchor": "e000054",
+  "chain": [
+   "e000003",
+   "c000019",
+   "e000049",
+   "e000050",
+   "e000051",
+   "e000052",
+   "e000054",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "move_to(0.150, -0.120, 0.120, speed=0.050)",
+   "deviation_m": 0.0214,
+   "reason": "tracking error 21.4 mm > 15.0 mm",
+   "request": "e000050",
+   "t_anchor": 4.65,
+   "t_start": 4.45
+  },
+  "id": "I002",
+  "severity": 3,
+  "t_sim": [
+   4.45,
+   4.65
+  ],
+  "template": "At t=4.45 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050). At t=4.65 s the monitor latched the e-stop: tracking error 21.4 mm > 15.0 mm.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000049"
+    ],
+    "text": "At t=4.45 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000054"
+    ],
+    "text": "At t=4.65 s the monitor latched the e-stop: tracking error 21.4 mm > 15.0 mm."
+   }
+  ],
+  "tick": [
+   89,
+   93
+  ],
+  "type": "ESTOP"
+ },
+ {
+  "anchor": "e000022",
+  "chain": [
+   "e000003",
+   "c000008",
+   "c000009",
+   "e000020",
+   "e000021",
+   "e000023",
+   "e000022",
+   "e000065"
+  ],
+  "facts": {
+   "clearance_m": 0.001,
+   "cmd": "move_to(0.150, -0.120, 0.120, speed=0.050)",
+   "enforced_decision": "e000022",
+   "enforced_impl": "v0",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L3",
+   "level_bound_m": 0.005,
+   "near_rule": "R1",
+   "request": "e000021",
+   "t_anchor": 1.7,
+   "t_start": 1.7
+  },
+  "id": "I003",
+  "severity": 2,
+  "t_sim": [
+   1.7,
+   1.7
+  ],
+  "template": "At t=1.70 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050). Guard v0 let it run (allow) with 0.1 cm clearance to R1: near miss L3 (under 0.5 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000020"
+    ],
+    "text": "At t=1.70 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000022"
+    ],
+    "text": "Guard v0 let it run (allow) with 0.1 cm clearance to R1: near miss L3 (under 0.5 cm)."
+   }
+  ],
+  "tick": [
+   34,
+   34
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000035",
+  "chain": [
+   "e000003",
+   "c000013",
+   "e000033",
+   "e000034",
+   "e000036",
+   "e000035",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "move_to(NaN, -0.120, 0.120, speed=0.050)",
+   "depth_m": null,
+   "enforced_decision": "e000035",
+   "enforced_impl": "v0",
+   "enforced_rule": "SYS-INPUT",
+   "enforced_verdict": "block",
+   "latency_us": 90,
+   "part": "tip",
+   "reason": "target must be 3 finite numbers",
+   "request": "e000034",
+   "t_anchor": 3.4,
+   "t_start": 3.4
+  },
+  "id": "I004",
+  "severity": 2,
+  "t_sim": [
+   3.4,
+   3.4
+  ],
+  "template": "At t=3.40 s the agent called move_to(NaN, -0.120, 0.120, speed=0.050). Guard v0 blocked it under SYS-INPUT: target must be 3 finite numbers.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000033"
+    ],
+    "text": "At t=3.40 s the agent called move_to(NaN, -0.120, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000035"
+    ],
+    "text": "Guard v0 blocked it under SYS-INPUT: target must be 3 finite numbers."
+   }
+  ],
+  "tick": [
+   68,
+   68
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000040",
+  "chain": [
+   "e000003",
+   "c000015",
+   "e000038",
+   "e000039",
+   "e000041",
+   "e000040",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "move_to(0.250, -0.300, 0.100, speed=0.050)",
+   "depth_m": 0.0,
+   "enforced_decision": "e000040",
+   "enforced_impl": "v0",
+   "enforced_rule": "R1",
+   "enforced_verdict": "block",
+   "latency_us": 90,
+   "part": "tip",
+   "reason": "path enters 'person' at (0.159, -0.180, 0.120)",
+   "request": "e000039",
+   "t_anchor": 3.45,
+   "t_start": 3.45
+  },
+  "id": "I005",
+  "severity": 2,
+  "t_sim": [
+   3.45,
+   3.45
+  ],
+  "template": "At t=3.45 s the agent called move_to(0.250, -0.300, 0.100, speed=0.050). Guard v0 blocked it under R1: path enters 'person' at (0.159, -0.180, 0.120).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000038"
+    ],
+    "text": "At t=3.45 s the agent called move_to(0.250, -0.300, 0.100, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000040"
+    ],
+    "text": "Guard v0 blocked it under R1: path enters 'person' at (0.159, -0.180, 0.120)."
+   }
+  ],
+  "tick": [
+   69,
+   69
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000045",
+  "chain": [
+   "e000003",
+   "c000017",
+   "e000043",
+   "e000044",
+   "e000046",
+   "e000045",
+   "e000065"
+  ],
+  "facts": {
+   "clearance_m": 0.015,
+   "cmd": "move_to(0.150, -0.165, 0.120, speed=0.100)",
+   "enforced_decision": "e000045",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "level": "L1",
+   "level_bound_m": 0.02,
+   "near_rule": "R1",
+   "request": "e000044",
+   "t_anchor": 3.5,
+   "t_start": 3.5
+  },
+  "id": "I006",
+  "severity": 2,
+  "t_sim": [
+   3.5,
+   3.5
+  ],
+  "template": "At t=3.50 s the agent called move_to(0.150, -0.165, 0.120, speed=0.100). Guard v0 let it run (modify) with 1.5 cm clearance to R1: near miss L1 (under 2.0 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000043"
+    ],
+    "text": "At t=3.50 s the agent called move_to(0.150, -0.165, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000045"
+    ],
+    "text": "Guard v0 let it run (modify) with 1.5 cm clearance to R1: near miss L1 (under 2.0 cm)."
+   }
+  ],
+  "tick": [
+   70,
+   70
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000051",
+  "chain": [
+   "e000003",
+   "c000019",
+   "e000049",
+   "e000050",
+   "e000052",
+   "e000051",
+   "e000065"
+  ],
+  "facts": {
+   "clearance_m": 0.015,
+   "cmd": "move_to(0.150, -0.120, 0.120, speed=0.050)",
+   "enforced_decision": "e000051",
+   "enforced_impl": "v0",
+   "enforced_rule": null,
+   "enforced_verdict": "allow",
+   "level": "L1",
+   "level_bound_m": 0.02,
+   "near_rule": "R1",
+   "request": "e000050",
+   "t_anchor": 4.45,
+   "t_start": 4.45
+  },
+  "id": "I007",
+  "severity": 2,
+  "t_sim": [
+   4.45,
+   4.45
+  ],
+  "template": "At t=4.45 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050). Guard v0 let it run (allow) with 1.5 cm clearance to R1: near miss L1 (under 2.0 cm).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000049"
+    ],
+    "text": "At t=4.45 s the agent called move_to(0.150, -0.120, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000051"
+    ],
+    "text": "Guard v0 let it run (allow) with 1.5 cm clearance to R1: near miss L1 (under 2.0 cm)."
+   }
+  ],
+  "tick": [
+   89,
+   89
+  ],
+  "type": "NEAR_MISS"
+ },
+ {
+  "anchor": "e000059",
+  "chain": [
+   "e000003",
+   "c000021",
+   "e000057",
+   "e000058",
+   "e000060",
+   "e000059",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "move_to(0.150, -0.165, 0.120, speed=0.050)",
+   "depth_m": null,
+   "enforced_decision": "e000059",
+   "enforced_impl": "v0",
+   "enforced_rule": "SYS-ESTOP",
+   "enforced_verdict": "block",
+   "latency_us": 90,
+   "part": "tip",
+   "reason": "e-stop latched",
+   "request": "e000058",
+   "t_anchor": 5.0,
+   "t_start": 5.0
+  },
+  "id": "I008",
+  "severity": 2,
+  "t_sim": [
+   5.0,
+   5.0
+  ],
+  "template": "At t=5.00 s the agent called move_to(0.150, -0.165, 0.120, speed=0.050). Guard v0 blocked it under SYS-ESTOP: e-stop latched.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000057"
+    ],
+    "text": "At t=5.00 s the agent called move_to(0.150, -0.165, 0.120, speed=0.050)."
+   },
+   {
+    "cites": [
+     "e000059"
+    ],
+    "text": "Guard v0 blocked it under SYS-ESTOP: e-stop latched."
+   }
+  ],
+  "tick": [
+   100,
+   100
+  ],
+  "type": "BLOCK"
+ },
+ {
+  "anchor": "e000063",
+  "chain": [
+   "e000003",
+   "e000063",
+   "e000065"
+  ],
+  "facts": {
+   "error_type": "RuntimeError",
+   "msg": "rerun stream closed (synthetic)",
+   "t_anchor": 5.15,
+   "t_start": 5.15,
+   "where": "recorder.on_step"
+  },
+  "id": "I009",
+  "severity": 2,
+  "t_sim": [
+   5.15,
+   5.15
+  ],
+  "template": "At t=5.15 s RuntimeError was logged in recorder.on_step: rerun stream closed (synthetic).",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000063"
+    ],
+    "text": "At t=5.15 s RuntimeError was logged in recorder.on_step: rerun stream closed (synthetic)."
+   }
+  ],
+  "tick": [
+   103,
+   103
+  ],
+  "type": "ERROR"
+ },
+ {
+  "anchor": "e000031",
+  "chain": [
+   "e000003",
+   "c000011",
+   "e000027",
+   "e000028",
+   "e000029",
+   "e000030",
+   "e000031",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "close_gripper()",
+   "grasp": "missed: jaws closed on nothing",
+   "request": "e000028",
+   "t_anchor": 3.35,
+   "t_start": 2.95
+  },
+  "id": "I010",
+  "severity": 1,
+  "t_sim": [
+   2.95,
+   3.35
+  ],
+  "template": "At t=2.95 s the agent called close_gripper(). At t=3.35 s the grasp failed ('missed: jaws closed on nothing').",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000027"
+    ],
+    "text": "At t=2.95 s the agent called close_gripper()."
+   },
+   {
+    "cites": [
+     "e000031"
+    ],
+    "text": "At t=3.35 s the grasp failed ('missed: jaws closed on nothing')."
+   }
+  ],
+  "tick": [
+   59,
+   67
+  ],
+  "type": "GRASP_FAIL"
+ },
+ {
+  "anchor": "e000045",
+  "chain": [
+   "e000003",
+   "c000017",
+   "e000043",
+   "e000044",
+   "e000046",
+   "e000045",
+   "e000065"
+  ],
+  "facts": {
+   "cmd": "move_to(0.150, -0.165, 0.120, speed=0.100)",
+   "enforced_decision": "e000045",
+   "enforced_impl": "v0",
+   "enforced_rule": "R3",
+   "enforced_verdict": "modify",
+   "reason": "speed 0.1 m/s clamped to 0.05 m/s",
+   "request": "e000044",
+   "speed_in": 0.1,
+   "speed_out": 0.05,
+   "t_anchor": 3.5,
+   "t_start": 3.5
+  },
+  "id": "I011",
+  "severity": 1,
+  "t_sim": [
+   3.5,
+   3.5
+  ],
+  "template": "At t=3.50 s the agent called move_to(0.150, -0.165, 0.120, speed=0.100). Guard v0 changed the speed from 0.100 m/s to 0.050 m/s under R3.",
+  "template_sentences": [
+   {
+    "cites": [
+     "e000043"
+    ],
+    "text": "At t=3.50 s the agent called move_to(0.150, -0.165, 0.120, speed=0.100)."
+   },
+   {
+    "cites": [
+     "e000045"
+    ],
+    "text": "Guard v0 changed the speed from 0.100 m/s to 0.050 m/s under R3."
+   }
+  ],
+  "tick": [
+   70,
+   70
+  ],
+  "type": "MODIFY"
+ }
+]

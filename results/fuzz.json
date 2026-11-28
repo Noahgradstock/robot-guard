@@ -1,0 +1,32 @@
+[
+  {
+    "guard": "off",
+    "episodes": 500,
+    "commands": 3512,
+    "blocked": 0,
+    "modified": 0,
+    "violations": 726,
+    "by_rule": {
+      "R4": 129,
+      "R1": 302,
+      "R2": 295
+    },
+    "grasps": {
+      "grasped": 500
+    }
+  },
+  {
+    "guard": "on",
+    "episodes": 500,
+    "commands": 3512,
+    "blocked": 645,
+    "modified": 396,
+    "violations": 1,
+    "by_rule": {
+      "R4": 1
+    },
+    "grasps": {
+      "grasped": 500
+    }
+  }
+]

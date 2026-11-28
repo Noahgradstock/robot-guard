@@ -1,0 +1,7 @@
+{
+ "mode": "eval",
+ "rig_id": "so101-sim",
+ "run": "20261127-230343-nurse-v1",
+ "success": true,
+ "task": "The nurse will pass you an instrument. Open the gripper and wait at the hand-over point (0.15, -0.179, 0.12), right next to her."
+}
